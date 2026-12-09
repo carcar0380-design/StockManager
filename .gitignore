@@ -1,0 +1,2 @@
+# Ignoramos los archivos complilados de Java
+*.class
