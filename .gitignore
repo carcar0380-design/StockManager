@@ -1,2 +1,5 @@
 # Ignoramos los archivos complilados de Java
 *.class
+
+# Ignoramos las bibliotecas externas.
+lib/*.jar

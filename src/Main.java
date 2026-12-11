@@ -1,5 +1,7 @@
 import java.util.ArrayList; // Importamos la implementación ArrayList.
 import java.util.List; // Importamos la interfaz List.
+import java.sql.Connection;
+import java.sql.SQLException;
 
 public class Main { // Clase principal del programa.
 
@@ -62,13 +64,14 @@ public class Main { // Clase principal del programa.
         // ==========================================
         // STOCK-006: VENDER MERCANCÍA
         // ==========================================
-        InventoryService.sellProduct(products, 3, 5); // Vendemos 5 unidades de Keyboard mediante el método de la clase InventoryService.
-        Product soldProduct = InventoryService.findProductById(products, 3); // Recuperamos el producto actualizado mediante su ID.
+        InventoryService.sellProduct(products, 3, 5); // Vendemos 5 unidades de Keyboard mediante el método de la clase
+                                                      // InventoryService.
+        Product soldProduct = InventoryService.findProductById(products, 3); // Recuperamos el producto actualizado
+                                                                             // mediante su ID.
         if (soldProduct != null) { // Comprobamos que el producto existe.
             soldProduct.showInfo(); // Mostramos el stock actualizado.
         }
 
-        
         // Reponemos 20 unidades de Keyboard.
         InventoryService.restockProduct(products, 3, 20);
         // Recuperamos el producto actualizado mediante su ID.
@@ -92,10 +95,12 @@ public class Main { // Clase principal del programa.
                 System.out.println("Producto no encontrado"); // Informamos al usuario de que el producto no existe.
             }
 
-            boolean productRemoved = InventoryService.removeProduct(products, 4); // Intentamos eliminar el producto con ID 4.
-            if(productRemoved) { // Comprobamos si el producto fue eliminado correctamente.
-                System.out.println("Producto eliminado correctamente"); // Informamos al usuario de que el producto fue eliminado.
-            }else {
+            boolean productRemoved = InventoryService.removeProduct(products, 4); // Intentamos eliminar el producto con
+                                                                                  // ID 4.
+            if (productRemoved) { // Comprobamos si el producto fue eliminado correctamente.
+                System.out.println("Producto eliminado correctamente"); // Informamos al usuario de que el producto fue
+                                                                        // eliminado.
+            } else {
                 System.out.println("Producto no encontrado"); // Informamos al usuario de que el producto no existe.
             }
 
@@ -105,5 +110,12 @@ public class Main { // Clase principal del programa.
                 product.showInfo(); // Mostramos la información de cada producto.
             }
         }
+
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            System.out.println("Conexión a la base de datos establecida correctamente.");
+        } catch (SQLException e) {
+            System.out.println("Error al conectar a la base de datos: " + e.getMessage());
+        }
+
     }
 }
