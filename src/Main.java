@@ -113,40 +113,12 @@ public class Main { // Clase principal del programa.
             }
         }
 
-        // Establecemos la conexión con MySQL.
-        try (Connection connection = DatabaseConnection.getConnection()) {
+        // STOCK-008: OBTENER PRODUCTOS DE LA BASE DE DATOS
 
-            System.out.println("Conexión a la base de datos establecida correctamente.");
+        List<Product> productsFromDB =  ProductRepository.findAll(); // Llamamos al método findAll() para obtener todos los productos de la base de datos.
 
-            // Almacenamos la consulta SQL como texto.
-            String sql = "SELECT * FROM products";
-
-            // Preparamos y ejecutamos la consulta.
-            try (PreparedStatement statement = connection.prepareStatement(sql);
-                    ResultSet resultSet = statement.executeQuery()) {
-
-                // Recorremos los resultados de la consulta.
-                while (resultSet.next()) {
-
-                    // Obtenemos los atributos del producto.
-                    int id = resultSet.getInt("id");
-                    String name = resultSet.getString("name");
-                    String category = resultSet.getString("category");
-                    double price = resultSet.getDouble("price");
-                    int stock = resultSet.getInt("stock");
-
-                    // Creamos un objeto Product con los datos de MySQL.
-                    Product productFromDB = new Product(id, name, category, price, stock);
-
-                    // Mostramos la información del producto.
-                    productFromDB.showInfo();
-                }
-            }
-
-        } catch (SQLException e) {
-
-            // Mostramos el mensaje si se produce algún error.
-            System.out.println("Error al trabajar con la base de datos: " + e.getMessage());
+        for (Product product : productsFromDB) { // Recorremos la lista de productos obtenidos de la base de datos.
+            product.showInfo(); // Mostramos la información de cada producto obtenido de la base de datos.
         }
     }
 }
