@@ -84,19 +84,8 @@ public class Main { // Clase principal del programa.
             restockProducts.showInfo();
 
             
-            // STOCK-007: BUSCAR PRODUCTO POR ID
+            // STOCK-006: ELIMINAR PRODUCTO DEL INVENTARIO
             
-
-            // Llamamos al método de búsqueda y guardamos el objeto devuelto.
-            Product foundProduct = InventoryService.findProductById(products, 3);
-
-            // Mostramos el producto encontrado.
-            if (foundProduct != null) { // Comprobamos que el producto existe
-                foundProduct.showInfo(); // Mostramos la información del producto encontrado.
-            } else {
-                System.out.println("Producto no encontrado"); // Informamos al usuario de que el producto no existe.
-            }
-
             boolean productRemoved = InventoryService.removeProduct(products, 4); // Intentamos eliminar el producto con
                                                                                   // ID 4.
             if (productRemoved) { // Comprobamos si el producto fue eliminado correctamente.
@@ -113,12 +102,21 @@ public class Main { // Clase principal del programa.
             }
         }
 
-        // STOCK-008: OBTENER PRODUCTOS DE LA BASE DE DATOS
+        // STOCK-007: OBTENER PRODUCTOS DE LA BASE DE DATOS
 
         List<Product> productsFromDB =  ProductRepository.findAll(); // Llamamos al método findAll() para obtener todos los productos de la base de datos.
 
         for (Product product : productsFromDB) { // Recorremos la lista de productos obtenidos de la base de datos.
             product.showInfo(); // Mostramos la información de cada producto obtenido de la base de datos.
+        }
+
+        // STOCK-008: BUSCAR PRODUCTO POR ID EN LA BASE DE DATOS
+
+        Product productFound = ProductRepository.findById(99); // Llamamos al método findById() para buscar un producto por su ID en la base de datos.
+        if (productFound != null) {
+            productFound.showInfo(); // Mostramos la información del producto encontrado en la base de datos.
+        } else {
+            System.out.println("Producto no encontrado en la base de datos"); // Informamos al usuario de que el producto no existe en la base de datos.
         }
     }
 }
