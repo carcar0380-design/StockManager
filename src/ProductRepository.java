@@ -8,12 +8,14 @@ import java.util.List;
 public class ProductRepository {
 
     public static List<Product> findAll() {
+
+        // Creamos una lista vacía de productos.
         List<Product> products = new ArrayList<>();
 
-        // Establecemos la conexion con MYSQL.
-        try (Connection connection = Database.getConnection()) {
+        // Establecemos la conexión con MySQL.
+        try (Connection connection = DatabaseConnection.getConnection()) {
 
-            String sql = "SELECT * FROM products"; // Almacenamos la consulta SQL como texto.
+            String sql = "SELECT * FROM products";
 
             // Preparamos y ejecutamos la consulta.
             try (PreparedStatement statement = connection.prepareStatement(sql);
@@ -37,11 +39,11 @@ public class ProductRepository {
                 }
             }
 
-            catch (SQLException e) {
-                System.out.println("Error al trabajar con la base de datos: " + e.getMessage());
-            }
-
-            return products; // Devolvemos la lista de productos.
+        } catch (SQLException e) {
+            System.out.println("Error al trabajar con la base de datos: " + e.getMessage());
         }
+
+        // Devolvemos la lista de productos.
+        return products;
     }
 }
