@@ -1,7 +1,7 @@
 # StockManager
 
-Aplicación de gestión de inventario desarrollada en Java.
-Proyecto de aprendizaje y desarrollo Full Stack.
+Aplicación de gestión de inventario desarrollada en Java y MySQL.
+Proyecto personal de aprendizaje y desarrollo Full Stack.
 
 ## Descripción
 
@@ -11,9 +11,11 @@ orientada a empresas, tiendas y almacenes.
 Su objetivo es facilitar el control de productos,
 existencias, reposiciones y ventas.
 
-Actualmente está desarrollada en Java, con conexión
-a una base de datos MySQL mediante JDBC, y se encuentra
-en proceso de evolución hacia una aplicación Full Stack.
+Actualmente dispone de una arquitectura organizada por capas,
+con persistencia de datos en MySQL mediante JDBC.
+
+El proyecto se encuentra en evolución hacia una aplicación
+Full Stack con Spring Boot y una interfaz web.
 
 ## Tecnologías utilizadas
 
@@ -29,24 +31,57 @@ en proceso de evolución hacia una aplicación Full Stack.
 
 ## Funcionalidades implementadas
 
-### Gestión del inventario en memoria
-
+- Consultar todos los productos del inventario.
 - Buscar productos por ID.
+- Insertar nuevos productos.
+- Eliminar productos.
 - Filtrar productos por categoría y existencias.
-- Calcular el valor total del inventario.
+- Calcular el valor económico total del inventario.
+- Buscar el producto más caro.
 - Realizar reposiciones de existencias.
 - Realizar ventas de productos.
-- Eliminar productos del inventario.
-- Buscar el producto más caro.
-
-### Gestión del inventario en MySQL
-
-- Establecer la conexión con la base de datos.
-- Consultar todos los productos.
-- Buscar productos por ID.
-- Insertar nuevos productos (pendiente de pruebas).
-- Utilizar consultas parametrizadas.
+- Validar cantidades negativas o iguales a cero
+  en reposiciones y ventas.
+- Impedir ventas superiores a las existencias disponibles.
 - Gestionar excepciones relacionadas con SQL.
+- Almacenar y recuperar datos mediante MySQL.
+
+## Operaciones CRUD
+
+| Operación | SQL | Método del repositorio |
+|-----------|-----|------------------------|
+| Create | INSERT | guardar() |
+| Read | SELECT | buscarTodos() |
+| Read | SELECT | buscarPorId() |
+| Update | UPDATE | reponerExistencias() |
+| Update | UPDATE | vender() |
+| Delete | DELETE | eliminarPorId() |
+
+## Arquitectura de la aplicación
+
+El proyecto está organizado por capas para separar
+las responsabilidades de cada clase.
+
+```text
+Main.java
+    |
+ServicioInventario.java
+    |
+RepositorioProducto.java
+    |
+ConexionBaseDatos.java
+    |
+MySQL
+```
+
+### Responsabilidades
+
+- Main: punto de entrada y ejecución de operaciones.
+- Producto: modelo de datos del producto.
+- ServicioInventario: lógica de negocio y comunicación
+  con el repositorio.
+- RepositorioProducto: consultas y operaciones SQL.
+- ConexionBaseDatos: gestión de la conexión con MySQL.
 
 ## Estructura del proyecto
 
@@ -66,137 +101,188 @@ StockManager/
 └── README.md
 ```
 
-### Responsabilidades de las clases
-
-- Main.java: punto de entrada de la aplicación.
-- Producto.java: modelo de los productos del inventario.
-- ServicioInventario.java: lógica de negocio del inventario.
-- RepositorioProducto.java: operaciones y consultas en MySQL.
-- ConexionBaseDatos.java: gestión de la conexión con MySQL.
-- schema.sql: creación de la base de datos y sus tablas.
-- data.sql: datos iniciales del inventario.
-- lib: dependencias externas del proyecto.
-
 ## Base de datos
 
 StockManager utiliza MySQL como sistema de gestión
 de bases de datos.
 
-Nombre de la base de datos: stockmanager.
+- Base de datos: stockmanager.
+- Tabla principal: products.
 
-Tabla principal: products.
+| Columna | Tipo de dato | Descripción |
+|---------|--------------|-------------|
+| id | INT | Identificador único |
+| name | VARCHAR(100) | Nombre |
+| category | VARCHAR(50) | Categoría |
+| price | DECIMAL(10,2) | Precio |
+| stock | INT | Existencias |
 
-| Columna  | Tipo de dato   | Descripción           |
-|----------|----------------|-----------------------|
-| id       | INT            | Identificador único   |
-| name     | VARCHAR(100)   | Nombre del producto   |
-| category | VARCHAR(50)    | Categoría             |
-| price    | DECIMAL(10,2)  | Precio del producto   |
-| stock    | INT            | Existencias           |
+Los identificadores se generan automáticamente
+mediante AUTO_INCREMENT.
 
-El identificador de cada producto se genera
-automáticamente mediante AUTO_INCREMENT.
+MySQL es la fuente principal de datos de la aplicación.
+Los filtros y cálculos se realizan utilizando los
+productos recuperados de la base de datos.
 
-## Seguridad y conexión
+## Seguridad y gestión de recursos
 
-La conexión con MySQL se realiza mediante JDBC.
+- Uso de PreparedStatement para realizar consultas
+  parametrizadas.
+- Gestión de excepciones mediante SQLException.
+- Cierre automático de recursos mediante try-with-resources.
+- Contraseña de MySQL almacenada en una variable
+  de entorno llamada DB_PASSWORD.
+- Exclusión de las credenciales del código fuente.
 
-Para evitar almacenar la contraseña directamente
-en el código fuente, se utiliza la variable de
-entorno DB_PASSWORD.
-
-Las consultas SQL utilizan PreparedStatement
-para asignar parámetros de forma segura.
-
-También se utiliza try-with-resources para cerrar
-automáticamente las conexiones y otros recursos
-de la base de datos.
+La configuración actual está orientada al desarrollo local.
 
 ## Organización del código
 
 El proyecto utiliza nombres de clases, métodos,
-atributos, variables y comentarios en español
-para facilitar la comprensión y el aprendizaje.
+atributos, variables y comentarios en español.
 
-Se mantiene la nomenclatura original de las
-librerías de Java, JDBC y la sintaxis de SQL.
+Se conserva la nomenclatura original de las librerías
+de Java, JDBC y la sintaxis de SQL.
 
-El código está organizado separando el modelo
-de datos, la lógica de negocio, la persistencia
-y el punto de entrada de la aplicación.
+Durante el desarrollo se han realizado distintas
+refactorizaciones para eliminar código duplicado,
+mejorar la organización y separar responsabilidades.
 
 ## Instrucciones de ejecución
 
 ### Requisitos
 
-- Tener instalado el JDK de Java.
-- Tener instalado MySQL Server.
-- Disponer de MySQL Connector/J.
-- Configurar la variable de entorno DB_PASSWORD.
+- JDK de Java.
+- MySQL Server.
+- MySQL Connector/J.
+- Variable de entorno DB_PASSWORD configurada.
 
-### Configuración de la base de datos
-
-Para una instalación nueva:
-
-1. Ejecutar el archivo sql/schema.sql.
-2. Ejecutar el archivo sql/data.sql.
-3. Descargar MySQL Connector/J.
-4. Crear la carpeta lib si no existe.
-5. Introducir el archivo JAR del conector en lib.
-6. Configurar la variable de entorno DB_PASSWORD.
-
-La configuración actual utiliza MySQL en localhost,
-puerto 3306 y el usuario root para desarrollo local.
-
-### Ejecución desde VS Code
+### Configuración inicial
 
 1. Descargar o clonar el repositorio.
-2. Abrir la carpeta StockManager en VS Code.
-3. Comprobar que MySQL está funcionando.
-4. Comprobar que el conector JDBC está configurado.
-5. Abrir el archivo Main.java.
-6. Ejecutar el método main.
+2. Ejecutar sql/schema.sql para crear la base de datos.
+3. Ejecutar sql/data.sql para cargar los datos iniciales.
+4. Descargar MySQL Connector/J.
+5. Crear la carpeta lib si no existe.
+6. Añadir el archivo JAR del conector a la carpeta lib.
+7. Configurar la variable de entorno DB_PASSWORD.
+8. Comprobar que MySQL está funcionando.
+
+Configuración actual de la conexión:
+
+- Servidor: localhost.
+- Puerto: 3306.
+- Base de datos: stockmanager.
+- Usuario: root (desarrollo local).
+
+### Ejecución desde Visual Studio Code
+
+1. Abrir la carpeta StockManager.
+2. Configurar el conector JDBC.
+3. Abrir Main.java.
+4. Ejecutar el método main.
 
 ### Ejecución desde la terminal de Windows
 
-Desde la carpeta principal del proyecto:
-
-bash
+```bash
 javac -encoding UTF-8 -cp "lib/*" -d out src/*.java
 java -cp "out;lib/*" Main
+```
 
+## Pruebas realizadas
+
+- Conexión entre Java y MySQL.
+- Consulta de todos los productos.
+- Búsqueda de productos existentes e inexistentes.
+- Inserción de nuevos productos.
+- Reposición de existencias.
+- Rechazo de reposiciones negativas.
+- Venta de productos.
+- Rechazo de ventas con existencias insuficientes.
+- Rechazo de cantidades negativas.
+- Eliminación de productos existentes.
+- Eliminación de productos inexistentes.
+- Integración del servicio con el repositorio.
+- Cálculo del valor del inventario con datos de MySQL.
+
+Actualmente las pruebas se realizan manualmente
+desde Java y MySQL Workbench.
 
 ## Control de versiones
 
 El proyecto utiliza Git y GitHub para gestionar
 el desarrollo y el historial de modificaciones.
 
-Se trabaja mediante ramas, commits y publicación
-de cambios en el repositorio remoto.
+Se trabaja mediante:
+
+- Ramas de desarrollo.
+- Commits descriptivos.
+- Revisión de cambios.
+- Publicación en repositorios remotos.
+- Refactorizaciones progresivas.
 
 ## Estado del desarrollo
 
-- [x] Fundamentos de Java.
-- [x] Programación Orientada a Objetos.
-- [x] Lógica de negocio del inventario.
-- [x] Refactorización del código.
-- [x] Git y GitHub.
-- [x] Creación de la base de datos MySQL.
+### Sprint 01 - Java y lógica
+
+- [x] Clases y objetos.
+- [x] Encapsulación.
+- [x] Constructores y getters.
+- [x] Listas, bucles y condiciones.
+- [x] Lógica de gestión del inventario.
+
+### Sprint 02 - Refactorización
+
+- [x] Separación de responsabilidades.
+- [x] Creación de servicios.
+- [x] Reutilización de métodos.
+- [x] Nomenclatura del código en español.
+
+### Sprint 03 - Git y GitHub
+
+- [x] Creación del repositorio.
+- [x] Gestión de ramas.
+- [x] Commits y publicación de cambios.
+- [x] Documentación del proyecto.
+
+### Sprint 04 - MySQL y JDBC
+
+- [x] Creación de la base de datos.
 - [x] Consultas SQL.
-- [x] Conexión entre Java y MySQL mediante JDBC.
-- [x] Consulta de productos desde Java.
-- [x] Búsqueda de productos por ID en MySQL.
-- [x] Refactorización de la nomenclatura al español.
-- [ ] Pruebas de inserción de productos en MySQL.
-- [ ] Reposición de existencias en MySQL.
-- [ ] Venta de productos en MySQL.
-- [ ] Eliminación de productos en MySQL.
-- [ ] Integración completa de la persistencia.
-- [ ] Spring Boot.
-- [ ] Creación de una API REST.
-- [ ] Pruebas de endpoints con Postman.
-- [ ] Desarrollo de la interfaz con HTML y CSS.
-- [ ] Conexión del frontend mediante JavaScript.
+- [x] Conexión de Java con MySQL.
+- [x] Creación del repositorio de productos.
+- [x] CRUD completo.
+- [x] Validaciones de reposición y venta.
+- [x] Integración del servicio con el repositorio.
+- [x] Eliminación del código antiguo.
+- [x] Pruebas finales de funcionamiento.
+- [ ] Integración de la rama MySQL en main.
+
+### Sprint 05 - Spring Boot
+
+- [ ] Configuración del proyecto con Maven.
+- [ ] Entidades y anotaciones.
+- [ ] Spring Data JPA.
+- [ ] Repositorios y servicios.
+- [ ] Controladores REST.
+- [ ] Creación de endpoints.
+- [ ] GET, POST, PUT y DELETE.
+- [ ] PathVariable, RequestParam y RequestBody.
+- [ ] Pruebas mediante Postman.
+
+### Sprint 06 - HTML y CSS
+
+- [ ] Diseño de la interfaz web.
+- [ ] Listado de productos.
+- [ ] Formularios.
+- [ ] Diseño adaptable a diferentes pantallas.
+
+### Sprint 07 - JavaScript
+
+- [ ] Consumo de la API REST.
+- [ ] Peticiones HTTP mediante Fetch.
+- [ ] Gestión dinámica de productos.
+- [ ] Integración del frontend con el backend.
 
 ## Objetivo final
 
