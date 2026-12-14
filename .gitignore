@@ -3,3 +3,6 @@
 
 # Ignoramos las bibliotecas externas.
 lib/*.jar
+
+# Archivos generados por Maven.
+target/
