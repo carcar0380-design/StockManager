@@ -1,13 +1,40 @@
 package com.stockmanager.modelo;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Column;
+
+// Indicamos que Producto es una entidad persistente.
+@Entity
+
+// Relacionamos la clase con la tabla products de MySQL.
+@Table(name = "products")
 public class Producto {
 
-    // Atributos privados del producto.
+    // Identificador único generado automáticamente.
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    // Relacionamos los atributos con las columnas de MySQL.
+    @Column(name = "name")
     private String nombre;
+
+    @Column(name = "category")
     private String categoria;
+
+    @Column(name = "price")
     private double precio;
+
+    @Column(name = "stock")
     private int existencias;
+
+    // Constructor vacío requerido por JPA.
+    public Producto() {
+    }
 
     // Constructor del producto.
     public Producto(int id, String nombre, String categoria,
