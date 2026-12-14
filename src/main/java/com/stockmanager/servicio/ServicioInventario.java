@@ -1,3 +1,8 @@
+package com.stockmanager.servicio;
+
+import com.stockmanager.modelo.Producto;
+import com.stockmanager.repositorio.RepositorioProducto;
+
 import java.util.List;
 import java.util.ArrayList;
 

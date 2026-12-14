@@ -1,3 +1,8 @@
+package com.stockmanager.repositorio;
+
+import com.stockmanager.modelo.Producto;
+import com.stockmanager.configuracion.ConexionBaseDatos;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

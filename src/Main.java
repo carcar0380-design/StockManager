@@ -1,3 +1,5 @@
+import com.stockmanager.modelo.Producto;
+import com.stockmanager.servicio.ServicioInventario;
 import java.util.List;
 
 public class Main {

@@ -1,3 +1,5 @@
+package com.stockmanager.modelo;
+
 public class Producto {
 
     // Atributos privados del producto.
