@@ -15,12 +15,10 @@ public class Main {
         productos.add(new Producto(4, "Chair", "Furniture", 120, 2));
         productos.add(new Producto(5, "Table", "Furniture", 200, 8));
 
-
         // STOCK-001 Y STOCK-002: FILTRAR PRODUCTOS.
 
         // Obtenemos los productos que cumplen las condiciones.
-        List<Producto> productosFiltrados =
-                ServicioInventario.filtrarProductos(productos, "Technology", 5);
+        List<Producto> productosFiltrados = ServicioInventario.filtrarProductos(productos, "Technology", 5);
 
         // Recorremos la lista de productos filtrados.
         for (Producto producto : productosFiltrados) {
@@ -29,27 +27,22 @@ public class Main {
             producto.mostrarInformacion();
         }
 
-
         // STOCK-003: VALOR TOTAL DEL INVENTARIO.
 
         // Calculamos el valor total del inventario.
-        double valorTotal =
-                ServicioInventario.calcularValorTotalInventario(productos);
+        double valorTotal = ServicioInventario.calcularValorTotalInventario(productos);
 
         System.out.println("Valor total: " + valorTotal + "€");
-
 
         // STOCK-004: BUSCAR EL PRODUCTO MÁS CARO.
 
         // Buscamos el producto más caro del inventario.
-        Producto productoMasCaro =
-                ServicioInventario.buscarProductoMasCaro(productos);
+        Producto productoMasCaro = ServicioInventario.buscarProductoMasCaro(productos);
 
         // Comprobamos que hemos encontrado un producto.
         if (productoMasCaro != null) {
             productoMasCaro.mostrarInformacion();
         }
-
 
         // STOCK-005: REPONER MERCANCÍA.
 
@@ -57,14 +50,12 @@ public class Main {
         ServicioInventario.reponerProducto(productos, 3, 20);
 
         // Recuperamos el producto actualizado mediante su ID.
-        Producto productoRepuesto =
-                ServicioInventario.buscarProductoPorId(productos, 3);
+        Producto productoRepuesto = ServicioInventario.buscarProductoPorId(productos, 3);
 
         // Comprobamos que el producto existe.
         if (productoRepuesto != null) {
             productoRepuesto.mostrarInformacion();
         }
-
 
         // STOCK-006: VENDER MERCANCÍA.
 
@@ -72,32 +63,27 @@ public class Main {
         ServicioInventario.venderProducto(productos, 3, 5);
 
         // Recuperamos el producto actualizado.
-        Producto productoVendido =
-                ServicioInventario.buscarProductoPorId(productos, 3);
+        Producto productoVendido = ServicioInventario.buscarProductoPorId(productos, 3);
 
         // Comprobamos que el producto existe.
         if (productoVendido != null) {
             productoVendido.mostrarInformacion();
         }
 
-
         // Reponemos otras 20 unidades de Keyboard.
         ServicioInventario.reponerProducto(productos, 3, 20);
 
         // Recuperamos nuevamente el producto actualizado.
-        Producto productoActualizado =
-                ServicioInventario.buscarProductoPorId(productos, 3);
+        Producto productoActualizado = ServicioInventario.buscarProductoPorId(productos, 3);
 
         if (productoActualizado != null) {
             productoActualizado.mostrarInformacion();
         }
 
-
         // STOCK-007: ELIMINAR PRODUCTO DEL INVENTARIO.
 
         // Intentamos eliminar el producto con ID 4.
-        boolean productoEliminado =
-                ServicioInventario.eliminarProducto(productos, 4);
+        boolean productoEliminado = ServicioInventario.eliminarProducto(productos, 4);
 
         // Comprobamos si el producto fue eliminado.
         if (productoEliminado) {
@@ -118,7 +104,6 @@ public class Main {
             producto.mostrarInformacion();
         }
 
-
         // STOCK-008: OBTENER PRODUCTOS DE LA BASE DE DATOS.
 
         // Obtenemos todos los productos almacenados en MySQL.
@@ -129,7 +114,6 @@ public class Main {
 
             producto.mostrarInformacion();
         }
-
 
         // STOCK-009: BUSCAR PRODUCTO POR ID EN LA BASE DE DATOS.
 
@@ -147,32 +131,49 @@ public class Main {
 
         }
 
-        /*// STOCK-010: INSERTAR UN NUEVO PRODUCTO EN MYSQL.
-        
-        // Creamos el nuevo producto.
-        Producto nuevoProducto = new Producto(0, "Monitor", "Tecnologia", 150.00, 10);
-        
-        // Guardamos el nuevo producto en la base de datos.
-        boolean productoGuardado = RepositorioProducto.guardar(nuevoProducto);
+        /*
+         * // STOCK-010: INSERTAR UN NUEVO PRODUCTO EN MYSQL.
+         * 
+         * // Creamos el nuevo producto.
+         * Producto nuevoProducto = new Producto(0, "Monitor", "Tecnologia", 150.00,
+         * 10);
+         * 
+         * // Guardamos el nuevo producto en la base de datos.
+         * boolean productoGuardado = RepositorioProducto.guardar(nuevoProducto);
+         * 
+         * if(productoGuardado) {
+         * System.out.println("Producto guardado correctamente en la base de datos");
+         * } else {
+         * System.out.println("Error al guardar el producto en la base de datos");
+         * }
+         */
 
-        if(productoGuardado) {
-            System.out.println("Producto guardado correctamente en la base de datos");
+        /*
+         * // STOCK-011: REPONER EXISTENCIAS EN MYSQL.
+         * 
+         * // Añadimos 20 unidades al producto con ID 6.
+         * boolean productoRepuestoDB = RepositorioProducto.reponerExistencias(6, 20);
+         * 
+         * // Comprobamos si la reposición se ha realizado correctamente.
+         * if (productoRepuestoDB) {
+         * System.out.println("Existencias actualizadas correctamente");
+         * } else {
+         * System.out.println("No se han podido actualizar las existencias");
+         * }
+         */
+
+      /* // STOCK-012: VENDER PRODUCTOS EN MYSQL.
+
+        // Vendemos 5 unidades del producto con ID 6.
+       boolean productoVendidoBD = RepositorioProducto.vender(6, 5); 
+       boolean productoVendidoBD = RepositorioProducto.vender(6, 5);
+
+        // Comprobamos si la venta se ha realizado correctamente.
+        if (productoVendidoBD) {
+            System.out.println("Venta realizada correctamente");
         } else {
-            System.out.println("Error al guardar el producto en la base de datos");
-        }*/
-
-       /*  // STOCK-011: REPONER EXISTENCIAS EN MYSQL.
-
-        // Añadimos 20 unidades al producto con ID 6.
-        boolean productoRepuestoDB = RepositorioProducto.reponerExistencias(6, 20); 
-
-        // Comprobamos si la reposición se ha realizado correctamente.
-        if (productoRepuestoDB) {
-            System.out.println("Existencias actualizadas correctamente");
-        } else {
-            System.out.println("No se han podido actualizar las existencias");
+            System.out.println("No se ha podido realizar la venta");
         } */
-
-            
+        
     }
 }

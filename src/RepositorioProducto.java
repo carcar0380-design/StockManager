@@ -13,13 +13,12 @@ public class RepositorioProducto {
         // Creamos una lista vacía de productos.
         List<Producto> productos = new ArrayList<>();
 
-        // Connection: conexión con la base de datos.
+        // Establecemos la conexión con MySQL.
         try (Connection conexion = ConexionBaseDatos.obtenerConexion()) {
 
             String consulta = "SELECT * FROM products";
 
-            // PreparedStatement: sentencia SQL preparada.
-            // ResultSet: conjunto de resultados de la consulta.
+            // Preparamos la consulta y obtenemos los resultados.
             try (PreparedStatement sentencia = conexion.prepareStatement(consulta);
                  ResultSet resultados = sentencia.executeQuery()) {
 
@@ -35,8 +34,7 @@ public class RepositorioProducto {
 
                     // Creamos un objeto Producto.
                     Producto productoBD = new Producto(
-                        id, nombre, categoria, precio, existencias
-                    );
+                            id, nombre, categoria, precio, existencias);
 
                     // Añadimos el producto a nuestra lista.
                     productos.add(productoBD);
@@ -44,8 +42,8 @@ public class RepositorioProducto {
             }
 
         } catch (SQLException error) {
-            System.out.println("Error al trabajar con la base de datos: " 
-                + error.getMessage());
+            System.out.println("Error al trabajar con la base de datos: "
+                    + error.getMessage());
         }
 
         // Devolvemos la lista de productos.
@@ -56,7 +54,7 @@ public class RepositorioProducto {
     // Método para buscar un producto por su ID.
     public static Producto buscarPorId(int id) {
 
-        // Consulta SQL para buscar un producto por su ID.
+        // Preparamos la consulta SQL.
         String consulta = "SELECT * FROM products WHERE id = ?";
 
         // Establecemos la conexión y preparamos la consulta.
@@ -66,7 +64,7 @@ public class RepositorioProducto {
             // Asignamos el ID recibido al primer parámetro.
             sentencia.setInt(1, id);
 
-            // Ejecutamos la consulta y obtenemos los resultados.
+            // Ejecutamos la consulta.
             try (ResultSet resultados = sentencia.executeQuery()) {
 
                 // Comprobamos si existe el producto.
@@ -80,8 +78,7 @@ public class RepositorioProducto {
 
                     // Creamos el objeto Producto.
                     Producto producto = new Producto(
-                        id, nombre, categoria, precio, existencias
-                    );
+                            id, nombre, categoria, precio, existencias);
 
                     // Devolvemos el producto encontrado.
                     return producto;
@@ -89,8 +86,8 @@ public class RepositorioProducto {
             }
 
         } catch (SQLException error) {
-            System.out.println("Error al trabajar con la base de datos: " 
-                + error.getMessage());
+            System.out.println("Error al trabajar con la base de datos: "
+                    + error.getMessage());
         }
 
         // Devolvemos null si no encontramos el producto
@@ -102,10 +99,10 @@ public class RepositorioProducto {
     // Método para insertar un nuevo producto en MySQL.
     public static boolean guardar(Producto producto) {
 
-        // Preparamos la consulta SQL para insertar un producto.
+        // Preparamos la consulta SQL.
         String consulta = "INSERT INTO products (name, category, price, stock) VALUES (?, ?, ?, ?)";
 
-        // Establecemos la conexión y preparamos la consulta SQL.
+        // Establecemos la conexión y preparamos la consulta.
         try (Connection conexion = ConexionBaseDatos.obtenerConexion();
              PreparedStatement sentencia = conexion.prepareStatement(consulta)) {
 
@@ -122,42 +119,81 @@ public class RepositorioProducto {
             return filasAfectadas > 0;
 
         } catch (SQLException error) {
-
-            // Informamos del error si ocurre una excepción.
-            System.out.println("Error al insertar el producto: " 
-                + error.getMessage());
+            System.out.println("Error al insertar el producto: "
+                    + error.getMessage());
 
             return false;
         }
     }
 
-        // Método para reponer las existencias de un producto en MySQL.
-        public static boolean reponerExistencias(int id, int cantidad) {
 
-            if(cantidad <= 0) {
-                System.out.println("La cantidad a reponer debe ser mayor que cero.");
-                return false;
-            }
+    // Método para reponer las existencias de un producto.
+    public static boolean reponerExistencias(int id, int cantidad) {
 
-            // Consulta SQL para actualizar las existencias de un producto.
-            String consulta = "UPDATE products SET stock = stock + ? WHERE id = ?";
+        // Validamos la cantidad solicitada.
+        if (cantidad <= 0) {
+            System.out.println("La cantidad a reponer debe ser mayor que cero.");
+            return false;
+        }
 
-            // Establecemos la conexión y preparamos la consulta SQL.
-            try (Connection conexion = ConexionBaseDatos.obtenerConexion();
-                 PreparedStatement sentencia = conexion.prepareStatement(consulta)) {
+        // Preparamos la consulta SQL.
+        String consulta = "UPDATE products SET stock = stock + ? WHERE id = ?";
 
-                // Asignamos los valores de cantidad y id a la consulta.
-                sentencia.setInt(1, cantidad);
-                sentencia.setInt(2, id);
+        // Establecemos la conexión y preparamos la consulta.
+        try (Connection conexion = ConexionBaseDatos.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(consulta)) {
 
-                // Ejecutamos la consulta y obtenemos las filas afectadas.
-                int filasAfectadas = sentencia.executeUpdate();
-                return filasAfectadas > 0;
+            // Asignamos los parámetros.
+            sentencia.setInt(1, cantidad);
+            sentencia.setInt(2, id);
 
-                // Devolvemos true si se han actualizado las existencias.
-            } catch (SQLException error) {
-                System.out.println("Error al reponer existencias: " + error.getMessage());
-                return false;
-            }
+            // Ejecutamos la consulta.
+            int filasAfectadas = sentencia.executeUpdate();
+
+            // Devolvemos true si se han actualizado las existencias.
+            return filasAfectadas > 0;
+
+        } catch (SQLException error) {
+            System.out.println("Error al reponer existencias: "
+                    + error.getMessage());
+
+            return false;
         }
     }
+
+
+    // Método para vender productos en MySQL.
+    public static boolean vender(int id, int cantidad) {
+
+        // Validamos la cantidad solicitada.
+        if (cantidad <= 0) {
+            System.out.println("La cantidad a vender debe ser mayor que cero.");
+            return false;
+        }
+
+        // Preparamos la consulta y comprobamos las existencias.
+        String consulta = "UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?";
+
+        // Establecemos la conexión y preparamos la sentencia.
+        try (Connection conexion = ConexionBaseDatos.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(consulta)) {
+
+            // Asignamos los parámetros a la sentencia.
+            sentencia.setInt(1, cantidad);
+            sentencia.setInt(2, id);
+            sentencia.setInt(3, cantidad);
+
+            // Ejecutamos la consulta y obtenemos las filas afectadas.
+            int filasAfectadas = sentencia.executeUpdate();
+
+            // Devolvemos true si se ha realizado la venta.
+            return filasAfectadas > 0;
+
+        } catch (SQLException error) {
+            System.out.println("Error al vender productos: "
+                    + error.getMessage());
+
+            return false;
+        }
+    }
+}
