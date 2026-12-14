@@ -6,6 +6,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Column;
+import java.math.BigDecimal;
 
 // Indicamos que Producto es una entidad persistente.
 @Entity
@@ -26,8 +27,9 @@ public class Producto {
     @Column(name = "category")
     private String categoria;
 
-    @Column(name = "price")
-    private double precio;
+    // Precio del producto con precisión decimal.
+    @Column(name = "price", precision = 10, scale = 2)
+    private BigDecimal precio;
 
     @Column(name = "stock")
     private int existencias;
@@ -37,8 +39,7 @@ public class Producto {
     }
 
     // Constructor del producto.
-    public Producto(int id, String nombre, String categoria,
-            double precio, int existencias) {
+    public Producto(int id, String nombre, String categoria,BigDecimal precio, int existencias) {
 
         this.id = id;
         this.nombre = nombre;
@@ -63,7 +64,7 @@ public class Producto {
     }
 
     // Obtenemos el precio del producto.
-    public double getPrecio() {
+    public BigDecimal getPrecio() {
         return precio;
     }
 

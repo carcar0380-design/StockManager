@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.math.BigDecimal;
 
 public class RepositorioProducto {
 
@@ -34,7 +35,7 @@ public class RepositorioProducto {
                     int id = resultados.getInt("id");
                     String nombre = resultados.getString("name");
                     String categoria = resultados.getString("category");
-                    double precio = resultados.getDouble("price");
+                    BigDecimal precio = resultados.getBigDecimal("price");
                     int existencias = resultados.getInt("stock");
 
                     // Creamos un objeto Producto.
@@ -78,7 +79,7 @@ public class RepositorioProducto {
                     // Recuperamos los atributos del producto.
                     String nombre = resultados.getString("name");
                     String categoria = resultados.getString("category");
-                    double precio = resultados.getDouble("price");
+                    BigDecimal precio = resultados.getBigDecimal("price");
                     int existencias = resultados.getInt("stock");
 
                     // Creamos el objeto Producto.
@@ -114,7 +115,7 @@ public class RepositorioProducto {
             // Asignamos los valores del objeto Producto.
             sentencia.setString(1, producto.getNombre());
             sentencia.setString(2, producto.getCategoria());
-            sentencia.setDouble(3, producto.getPrecio());
+            sentencia.setBigDecimal(3, producto.getPrecio());
             sentencia.setInt(4, producto.getExistencias());
 
             // Ejecutamos la consulta y obtenemos las filas afectadas.
@@ -200,31 +201,33 @@ public class RepositorioProducto {
 
             return false;
         }
-
     }
-        // Método para eliminar un producto de MySQL.
-        public static boolean eliminarPorId(int id) {
 
-            // Preparamos la consulta SQL.
-            String consulta = "DELETE FROM products WHERE id = ?";
 
-             // Establecemos la conexión y preparamos la sentencia.
-            try (Connection conexion = ConexionBaseDatos.obtenerConexion();
-                PreparedStatement sentencia = conexion.prepareStatement(consulta)) {
+    // Método para eliminar un producto de MySQL.
+    public static boolean eliminarPorId(int id) {
 
-                    // Asignamos el ID del producto.
-                    sentencia.setInt(1, id);
+        // Preparamos la consulta SQL.
+        String consulta = "DELETE FROM products WHERE id = ?";
 
-                    // Ejecutamos la eliminación.
-                    int filasAfectadas = sentencia.executeUpdate();
+        // Establecemos la conexión y preparamos la sentencia.
+        try (Connection conexion = ConexionBaseDatos.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(consulta)) {
 
-                    // Devolvemos true si se ha eliminado el producto.
-                    return filasAfectadas > 0;
+            // Asignamos el ID del producto.
+            sentencia.setInt(1, id);
 
-                } catch (SQLException error) {
-                    // Informamos si ocurre algún error.
-                    System.out.println("Error al eliminar el producto: " + error.getMessage());
-                    return false;
-                }
+            // Ejecutamos la eliminación.
+            int filasAfectadas = sentencia.executeUpdate();
+
+            // Devolvemos true si se ha eliminado el producto.
+            return filasAfectadas > 0;
+
+        } catch (SQLException error) {
+            System.out.println("Error al eliminar el producto: "
+                    + error.getMessage());
+
+            return false;
+        }
     }
 }

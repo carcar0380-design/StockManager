@@ -5,25 +5,31 @@ import com.stockmanager.repositorio.RepositorioProducto;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.math.BigDecimal;
 
 public class ServicioInventario {
 
     // Método para calcular el valor económico total del inventario.
-    public static double calcularValorTotalInventario(List<Producto> productos) {
+    public static BigDecimal calcularValorTotalInventario(List<Producto> productos) {
 
         // Inicializamos el acumulador a cero.
-        double valorTotal = 0.0;
+        BigDecimal valorTotal = BigDecimal.ZERO;
 
         // Recorremos todos los productos del inventario.
         for (Producto producto : productos) {
 
-            // Multiplicamos el precio por las existencias y acumulamos.
-            valorTotal += producto.getPrecio() * producto.getExistencias();
+            // Multiplicamos el precio por las existencias.
+            BigDecimal valorProducto = producto.getPrecio()
+                    .multiply(BigDecimal.valueOf(producto.getExistencias()));
+
+            // Sumamos el valor del producto al total del inventario.
+            valorTotal = valorTotal.add(valorProducto);
         }
 
         // Devolvemos el valor total del inventario.
         return valorTotal;
     }
+
 
     // Método para filtrar productos por categoría y existencias.
     public static List<Producto> filtrarProductos(
@@ -49,6 +55,7 @@ public class ServicioInventario {
         return productosFiltrados;
     }
 
+
     // Método para buscar el producto más caro del inventario.
     public static Producto buscarProductoMasCaro(List<Producto> productos) {
 
@@ -58,9 +65,10 @@ public class ServicioInventario {
         // Recorremos todos los productos.
         for (Producto producto : productos) {
 
-            // Comprobamos si es el primer producto o si tiene un precio mayor.
+            // Comprobamos si es el primer producto o tiene un precio mayor.
             if (productoMasCaro == null
-                    || producto.getPrecio() > productoMasCaro.getPrecio()) {
+                    || producto.getPrecio()
+                    .compareTo(productoMasCaro.getPrecio()) > 0) {
 
                 // Guardamos el producto más caro encontrado.
                 productoMasCaro = producto;
@@ -71,28 +79,45 @@ public class ServicioInventario {
         return productoMasCaro;
     }
 
+
     // Método para obtener todos los productos de MySQL.
     public static List<Producto> obtenerProductos() {
 
         return RepositorioProducto.buscarTodos();
-    } 
+    }
 
+
+    // Método para buscar un producto por su ID.
     public static Producto obtenerProductoPorId(int id) {
+
         return RepositorioProducto.buscarPorId(id);
     }
 
+
+    // Método para guardar un nuevo producto.
     public static boolean guardarProducto(Producto producto) {
+
         return RepositorioProducto.guardar(producto);
     }
 
+
+    // Método para reponer las existencias de un producto.
     public static boolean reponerExistencias(int id, int cantidad) {
+
         return RepositorioProducto.reponerExistencias(id, cantidad);
     }
 
+
+    // Método para vender una cantidad de un producto.
     public static boolean venderProducto(int id, int cantidad) {
+
         return RepositorioProducto.vender(id, cantidad);
     }
+
+
+    // Método para eliminar un producto.
     public static boolean eliminarProducto(int id) {
+
         return RepositorioProducto.eliminarPorId(id);
     }
-} 
+}
