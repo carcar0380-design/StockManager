@@ -146,5 +146,19 @@ public class Main {
             System.out.println("Producto no encontrado en la base de datos");
 
         }
+
+        /*// STOCK-010: INSERTAR UN NUEVO PRODUCTO EN MYSQL.
+        
+        // Creamos el nuevo producto.
+        Producto nuevoProducto = new Producto(0, "Monitor", "Tecnologia", 150.00, 10);
+        
+        // Guardamos el nuevo producto en la base de datos.
+        boolean productoGuardado = RepositorioProducto.guardar(nuevoProducto);
+
+        if(productoGuardado) {
+            System.out.println("Producto guardado correctamente en la base de datos");
+        } else {
+            System.out.println("Error al guardar el producto en la base de datos");
+        }*/
     }
 }
