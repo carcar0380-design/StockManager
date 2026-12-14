@@ -160,5 +160,19 @@ public class Main {
         } else {
             System.out.println("Error al guardar el producto en la base de datos");
         }*/
+
+       /*  // STOCK-011: REPONER EXISTENCIAS EN MYSQL.
+
+        // Añadimos 20 unidades al producto con ID 6.
+        boolean productoRepuestoDB = RepositorioProducto.reponerExistencias(6, 20); 
+
+        // Comprobamos si la reposición se ha realizado correctamente.
+        if (productoRepuestoDB) {
+            System.out.println("Existencias actualizadas correctamente");
+        } else {
+            System.out.println("No se han podido actualizar las existencias");
+        } */
+
+            
     }
 }

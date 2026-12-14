@@ -130,4 +130,34 @@ public class RepositorioProducto {
             return false;
         }
     }
-}
+
+        // Método para reponer las existencias de un producto en MySQL.
+        public static boolean reponerExistencias(int id, int cantidad) {
+
+            if(cantidad <= 0) {
+                System.out.println("La cantidad a reponer debe ser mayor que cero.");
+                return false;
+            }
+
+            // Consulta SQL para actualizar las existencias de un producto.
+            String consulta = "UPDATE products SET stock = stock + ? WHERE id = ?";
+
+            // Establecemos la conexión y preparamos la consulta SQL.
+            try (Connection conexion = ConexionBaseDatos.obtenerConexion();
+                 PreparedStatement sentencia = conexion.prepareStatement(consulta)) {
+
+                // Asignamos los valores de cantidad y id a la consulta.
+                sentencia.setInt(1, cantidad);
+                sentencia.setInt(2, id);
+
+                // Ejecutamos la consulta y obtenemos las filas afectadas.
+                int filasAfectadas = sentencia.executeUpdate();
+                return filasAfectadas > 0;
+
+                // Devolvemos true si se han actualizado las existencias.
+            } catch (SQLException error) {
+                System.out.println("Error al reponer existencias: " + error.getMessage());
+                return false;
+            }
+        }
+    }
