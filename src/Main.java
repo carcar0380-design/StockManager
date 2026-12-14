@@ -1,122 +1,150 @@
-import java.util.ArrayList; // Importamos la implementación ArrayList.
-import java.util.List; // Importamos la interfaz List.
-import java.sql.Connection; // Importamos la clase Connection para manejar la conexión a la base de datos.
-import java.sql.SQLException; // Importamos la clase SQLException para manejar excepciones relacionadas con SQL.
-import java.sql.PreparedStatement; // Importamos la clase PreparedStatement para ejecutar consultas SQL de manera segura.
-import java.sql.ResultSet; // Importamos la clase ResultSet para manejar los resultados de las consultas SQL.
+import java.util.ArrayList;
+import java.util.List;
 
-public class Main { // Clase principal del programa.
+public class Main {
 
-    public static void main(String[] args) { // Punto de entrada del programa.
+    public static void main(String[] args) {
 
-        // Creamos una lista para almacenar objetos Product.
-        List<Product> products = new ArrayList<>();
+        // Creamos una lista para almacenar objetos Producto.
+        List<Producto> productos = new ArrayList<>();
 
         // Creamos y añadimos productos al inventario.
-        products.add(new Product(1, "Laptop", "Technology", 800, 10));
-        products.add(new Product(2, "Mouse", "Technology", 20, 25));
-        products.add(new Product(3, "Keyboard", "Technology", 50, 3));
-        products.add(new Product(4, "Chair", "Furniture", 120, 2));
-        products.add(new Product(5, "Table", "Furniture", 200, 8));
+        productos.add(new Producto(1, "Laptop", "Technology", 800, 10));
+        productos.add(new Producto(2, "Mouse", "Technology", 20, 25));
+        productos.add(new Producto(3, "Keyboard", "Technology", 50, 3));
+        productos.add(new Producto(4, "Chair", "Furniture", 120, 2));
+        productos.add(new Producto(5, "Table", "Furniture", 200, 8));
 
-        
-        // STOCK-001 Y STOCK-002: FILTRAR PRODUCTOS
-        
 
-        // Recorremos todos los productos de la lista.
-        List<Product> result = InventoryService.filteredProducts(products, "Technology", 5); // Obtenemos los productos
-                                                                                             // que cumplen las
-                                                                                             // condiciones.
-        for (Product product : result) { // Recorremos la lista de productos filtrados.
-            product.showInfo(); // Mostramos la información de cada producto.
+        // STOCK-001 Y STOCK-002: FILTRAR PRODUCTOS.
+
+        // Obtenemos los productos que cumplen las condiciones.
+        List<Producto> productosFiltrados =
+                ServicioInventario.filtrarProductos(productos, "Technology", 5);
+
+        // Recorremos la lista de productos filtrados.
+        for (Producto producto : productosFiltrados) {
+
+            // Mostramos la información de cada producto.
+            producto.mostrarInformacion();
         }
 
-        
-        // STOCK-003: VALOR TOTAL DEL INVENTARIO
-        
 
-        double totalValue = InventoryService.calculateTotalInventoryValue(products);
-        {
-            System.out.println("Valor total: " + totalValue + "€");
+        // STOCK-003: VALOR TOTAL DEL INVENTARIO.
+
+        // Calculamos el valor total del inventario.
+        double valorTotal =
+                ServicioInventario.calcularValorTotalInventario(productos);
+
+        System.out.println("Valor total: " + valorTotal + "€");
+
+
+        // STOCK-004: BUSCAR EL PRODUCTO MÁS CARO.
+
+        // Buscamos el producto más caro del inventario.
+        Producto productoMasCaro =
+                ServicioInventario.buscarProductoMasCaro(productos);
+
+        // Comprobamos que hemos encontrado un producto.
+        if (productoMasCaro != null) {
+            productoMasCaro.mostrarInformacion();
         }
 
-        
-        // STOCK-004: BUSCAR EL PRODUCTO MÁS CARO
-       
-        Product mostExpensiveProduct = InventoryService.findMostExpensiveProduct(products); // Buscamos el producto más
-                                                                                            // caro del inventario.
-        if (mostExpensiveProduct != null) { // Comprobamos que hemos encontrado un producto.
-            mostExpensiveProduct.showInfo(); // Mostramos la información del producto más caro.
-        }
 
-      
-        // STOCK-005: REPONER MERCANCÍA
-        
+        // STOCK-005: REPONER MERCANCÍA.
 
         // Reponemos 20 unidades de Keyboard.
-        InventoryService.restockProduct(products, 3, 20);
+        ServicioInventario.reponerProducto(productos, 3, 20);
+
         // Recuperamos el producto actualizado mediante su ID.
-        Product restockProduct = InventoryService.findProductById(products, 3);
+        Producto productoRepuesto =
+                ServicioInventario.buscarProductoPorId(productos, 3);
+
         // Comprobamos que el producto existe.
-        if (restockProduct != null) {
-            // Mostramos la información del producto actualizado.
-            restockProduct.showInfo();
+        if (productoRepuesto != null) {
+            productoRepuesto.mostrarInformacion();
         }
 
-        
-        // STOCK-006: VENDER MERCANCÍA
-        
-        InventoryService.sellProduct(products, 3, 5); // Vendemos 5 unidades de Keyboard mediante el método de la clase
-                                                      // InventoryService.
-        Product soldProduct = InventoryService.findProductById(products, 3); // Recuperamos el producto actualizado
-                                                                             // mediante su ID.
-        if (soldProduct != null) { // Comprobamos que el producto existe.
-            soldProduct.showInfo(); // Mostramos el stock actualizado.
-        }
 
-        // Reponemos 20 unidades de Keyboard.
-        InventoryService.restockProduct(products, 3, 20);
-        // Recuperamos el producto actualizado mediante su ID.
-        Product restockProducts = InventoryService.findProductById(products, 3);
+        // STOCK-006: VENDER MERCANCÍA.
+
+        // Vendemos 5 unidades de Keyboard.
+        ServicioInventario.venderProducto(productos, 3, 5);
+
+        // Recuperamos el producto actualizado.
+        Producto productoVendido =
+                ServicioInventario.buscarProductoPorId(productos, 3);
+
         // Comprobamos que el producto existe.
-        if (restockProducts != null) {
-            // Mostramos la información del producto actualizado.
-            restockProducts.showInfo();
-
-            
-            // STOCK-006: ELIMINAR PRODUCTO DEL INVENTARIO
-            
-            boolean productRemoved = InventoryService.removeProduct(products, 4); // Intentamos eliminar el producto con
-                                                                                  // ID 4.
-            if (productRemoved) { // Comprobamos si el producto fue eliminado correctamente.
-                System.out.println("Producto eliminado correctamente"); // Informamos al usuario de que el producto fue
-                                                                        // eliminado.
-            } else {
-                System.out.println("Producto no encontrado"); // Informamos al usuario de que el producto no existe.
-            }
-
-            System.out.println("INVENTARIO ACTUALIZADO:");
-
-            for (Product product : products) { // Recorremos la lista de productos actualizada.
-                product.showInfo(); // Mostramos la información de cada producto.
-            }
+        if (productoVendido != null) {
+            productoVendido.mostrarInformacion();
         }
 
-        // STOCK-007: OBTENER PRODUCTOS DE LA BASE DE DATOS
 
-        List<Product> productsFromDB =  ProductRepository.findAll(); // Llamamos al método findAll() para obtener todos los productos de la base de datos.
+        // Reponemos otras 20 unidades de Keyboard.
+        ServicioInventario.reponerProducto(productos, 3, 20);
 
-        for (Product product : productsFromDB) { // Recorremos la lista de productos obtenidos de la base de datos.
-            product.showInfo(); // Mostramos la información de cada producto obtenido de la base de datos.
+        // Recuperamos nuevamente el producto actualizado.
+        Producto productoActualizado =
+                ServicioInventario.buscarProductoPorId(productos, 3);
+
+        if (productoActualizado != null) {
+            productoActualizado.mostrarInformacion();
         }
 
-        // STOCK-008: BUSCAR PRODUCTO POR ID EN LA BASE DE DATOS
 
-        Product productFound = ProductRepository.findById(99); // Llamamos al método findById() para buscar un producto por su ID en la base de datos.
-        if (productFound != null) {
-            productFound.showInfo(); // Mostramos la información del producto encontrado en la base de datos.
+        // STOCK-007: ELIMINAR PRODUCTO DEL INVENTARIO.
+
+        // Intentamos eliminar el producto con ID 4.
+        boolean productoEliminado =
+                ServicioInventario.eliminarProducto(productos, 4);
+
+        // Comprobamos si el producto fue eliminado.
+        if (productoEliminado) {
+
+            System.out.println("Producto eliminado correctamente");
+
         } else {
-            System.out.println("Producto no encontrado en la base de datos"); // Informamos al usuario de que el producto no existe en la base de datos.
+
+            System.out.println("Producto no encontrado");
+
+        }
+
+        System.out.println("INVENTARIO ACTUALIZADO:");
+
+        // Recorremos el inventario actualizado.
+        for (Producto producto : productos) {
+
+            producto.mostrarInformacion();
+        }
+
+
+        // STOCK-008: OBTENER PRODUCTOS DE LA BASE DE DATOS.
+
+        // Obtenemos todos los productos almacenados en MySQL.
+        List<Producto> productosBD = RepositorioProducto.buscarTodos();
+
+        // Recorremos los productos obtenidos de MySQL.
+        for (Producto producto : productosBD) {
+
+            producto.mostrarInformacion();
+        }
+
+
+        // STOCK-009: BUSCAR PRODUCTO POR ID EN LA BASE DE DATOS.
+
+        // Buscamos un producto mediante su ID en MySQL.
+        Producto productoEncontrado = RepositorioProducto.buscarPorId(99);
+
+        // Comprobamos si el producto existe.
+        if (productoEncontrado != null) {
+
+            productoEncontrado.mostrarInformacion();
+
+        } else {
+
+            System.out.println("Producto no encontrado en la base de datos");
+
         }
     }
 }
