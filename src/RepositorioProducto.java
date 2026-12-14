@@ -195,5 +195,31 @@ public class RepositorioProducto {
 
             return false;
         }
+
+    }
+        // Método para eliminar un producto de MySQL.
+        public static boolean eliminarPorId(int id) {
+
+            // Preparamos la consulta SQL.
+            String consulta = "DELETE FROM products WHERE id = ?";
+
+             // Establecemos la conexión y preparamos la sentencia.
+            try (Connection conexion = ConexionBaseDatos.obtenerConexion();
+                PreparedStatement sentencia = conexion.prepareStatement(consulta)) {
+
+                    // Asignamos el ID del producto.
+                    sentencia.setInt(1, id);
+
+                    // Ejecutamos la eliminación.
+                    int filasAfectadas = sentencia.executeUpdate();
+
+                    // Devolvemos true si se ha eliminado el producto.
+                    return filasAfectadas > 0;
+
+                } catch (SQLException error) {
+                    // Informamos si ocurre algún error.
+                    System.out.println("Error al eliminar el producto: " + error.getMessage());
+                    return false;
+                }
     }
 }

@@ -162,18 +162,30 @@ public class Main {
          * }
          */
 
-      /* // STOCK-012: VENDER PRODUCTOS EN MYSQL.
+        /*
+         * // STOCK-012: VENDER PRODUCTOS EN MYSQL.
+         * 
+         * // Vendemos 5 unidades del producto con ID 6.
+         * boolean productoVendidoBD = RepositorioProducto.vender(6, 5);
+         * boolean productoVendidoBD = RepositorioProducto.vender(6, 5);
+         * 
+         * // Comprobamos si la venta se ha realizado correctamente.
+         * if (productoVendidoBD) {
+         * System.out.println("Venta realizada correctamente");
+         * } else {
+         * System.out.println("No se ha podido realizar la venta");
+         * }
+         */
 
-        // Vendemos 5 unidades del producto con ID 6.
-       boolean productoVendidoBD = RepositorioProducto.vender(6, 5); 
-       boolean productoVendidoBD = RepositorioProducto.vender(6, 5);
+        // STOCK-013: ELIMINAR PRODUCTOS EN MYSQL.
 
-        // Comprobamos si la venta se ha realizado correctamente.
-        if (productoVendidoBD) {
-            System.out.println("Venta realizada correctamente");
+        // Eliminamos el producto con ID 6.
+        boolean productoEliminadoBD = RepositorioProducto.eliminarPorId(6);
+
+        if (productoEliminadoBD) {
+            System.out.println("Producto eliminado correctamente");
         } else {
-            System.out.println("No se ha podido realizar la venta");
-        } */
-        
+            System.out.println("No se ha podido eliminar el producto");
+        }
     }
 }
