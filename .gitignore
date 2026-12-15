@@ -1,8 +1,34 @@
-# Ignoramos los archivos complilados de Java
+# Archivos compilados de Java.
 *.class
-
-# Ignoramos las bibliotecas externas.
-lib/*.jar
 
 # Archivos generados por Maven.
 target/
+
+# Antiguas librerías JDBC.
+lib/*.jar
+
+# Variables de entorno y credenciales.
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secrets.properties
+
+# Archivos de registro.
+*.log
+
+# Configuración de IntelliJ IDEA.
+.idea/
+*.iml
+
+# Configuración de Eclipse.
+.classpath
+.project
+.settings/
+
+# Dependencias de JavaScript para el futuro.
+node_modules/
+
+# Archivos del sistema operativo.
+.DS_Store
+Thumbs.db

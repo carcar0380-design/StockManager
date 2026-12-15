@@ -1,301 +1,376 @@
-# StockManager
+# 📦 StockManager
 
-Aplicación de gestión de inventario desarrollada en Java y MySQL.
-Proyecto personal de aprendizaje y desarrollo Full Stack.
+Aplicación de gestión de inventario desarrollada en Java,
+Spring Boot y MySQL.
 
-## Descripción
+El objetivo del proyecto es construir una aplicación Full Stack
+que permita gestionar productos, controlar existencias,
+realizar ventas, reponer unidades y calcular el valor
+económico del inventario.
 
-StockManager es una aplicación de gestión de inventario
-orientada a empresas, tiendas y almacenes.
+El proyecto se desarrolla progresivamente mediante sprints
+y tickets, simulando una metodología de trabajo profesional.
 
-Su objetivo es facilitar el control de productos,
-existencias, reposiciones y ventas.
+## 🎯 Objetivos del proyecto
 
-Actualmente dispone de una arquitectura organizada por capas,
-con persistencia de datos en MySQL mediante JDBC.
+- Practicar programación orientada a objetos.
+- Desarrollar lógica de negocio.
+- Trabajar con bases de datos relacionales.
+- Crear una API REST mediante Spring Boot.
+- Utilizar Git y GitHub para el control de versiones.
+- Desarrollar una interfaz web.
+- Conectar el frontend con el backend.
 
-El proyecto se encuentra en evolución hacia una aplicación
-Full Stack con Spring Boot y una interfaz web.
+## 🛠️ Tecnologías utilizadas
 
-## Tecnologías utilizadas
+### Backend
 
-- Java
-- Programación Orientada a Objetos (POO)
+- Java 26
+- Spring Boot 4.0.10
+- Spring Data JPA
+- Hibernate
+- Jakarta Validation
+- Maven
+- API REST
+
+### Base de datos
+
 - MySQL
-- JDBC
-- MySQL Connector/J
+- SQL
+- JPQL
+
+### Frontend (pendiente)
+
+- HTML5
+- CSS3
+- JavaScript
+- Fetch API
+
+### Herramientas de desarrollo
+
+- Visual Studio Code
 - MySQL Workbench
+- Postman
 - Git
 - GitHub
-- Visual Studio Code
 
-## Funcionalidades implementadas
-
-- Consultar todos los productos del inventario.
-- Buscar productos por ID.
-- Insertar nuevos productos.
-- Eliminar productos.
-- Filtrar productos por categoría y existencias.
-- Calcular el valor económico total del inventario.
-- Buscar el producto más caro.
-- Realizar reposiciones de existencias.
-- Realizar ventas de productos.
-- Validar cantidades negativas o iguales a cero
-  en reposiciones y ventas.
-- Impedir ventas superiores a las existencias disponibles.
-- Gestionar excepciones relacionadas con SQL.
-- Almacenar y recuperar datos mediante MySQL.
-
-## Operaciones CRUD
-
-| Operación | SQL | Método del repositorio |
-|-----------|-----|------------------------|
-| Create | INSERT | guardar() |
-| Read | SELECT | buscarTodos() |
-| Read | SELECT | buscarPorId() |
-| Update | UPDATE | reponerExistencias() |
-| Update | UPDATE | vender() |
-| Delete | DELETE | eliminarPorId() |
-
-## Arquitectura de la aplicación
-
-El proyecto está organizado por capas para separar
-las responsabilidades de cada clase.
-
-```text
-Main.java
-    |
-ServicioInventario.java
-    |
-RepositorioProducto.java
-    |
-ConexionBaseDatos.java
-    |
-MySQL
-```
-
-### Responsabilidades
-
-- Main: punto de entrada y ejecución de operaciones.
-- Producto: modelo de datos del producto.
-- ServicioInventario: lógica de negocio y comunicación
-  con el repositorio.
-- RepositorioProducto: consultas y operaciones SQL.
-- ConexionBaseDatos: gestión de la conexión con MySQL.
-
-## Estructura del proyecto
+## 📁 Estructura del proyecto
 
 ```text
 StockManager/
-├── src/
-│   ├── Main.java
-│   ├── Producto.java
-│   ├── ServicioInventario.java
-│   ├── RepositorioProducto.java
-│   └── ConexionBaseDatos.java
 ├── sql/
 │   ├── schema.sql
 │   └── data.sql
-├── lib/
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/stockmanager/
+│       │       ├── controlador/
+│       │       │   └── ControladorProducto.java
+│       │       ├── dto/
+│       │       │   └── DatosProducto.java
+│       │       ├── modelo/
+│       │       │   └── Producto.java
+│       │       ├── repositorio/
+│       │       │   └── RepositorioProductoJpa.java
+│       │       ├── servicio/
+│       │       │   └── ServicioInventario.java
+│       │       └── AplicacionStockManager.java
+│       └── resources/
+│           └── application.properties
 ├── .gitignore
+├── pom.xml
 └── README.md
 ```
 
-## Base de datos
+## 🏗️ Arquitectura del proyecto
 
-StockManager utiliza MySQL como sistema de gestión
-de bases de datos.
+El proyecto utiliza una arquitectura por capas para separar
+las responsabilidades de cada componente.
 
-- Base de datos: stockmanager.
-- Tabla principal: products.
+### Controlador
 
-| Columna | Tipo de dato | Descripción |
-|---------|--------------|-------------|
-| id | INT | Identificador único |
-| name | VARCHAR(100) | Nombre |
-| category | VARCHAR(50) | Categoría |
-| price | DECIMAL(10,2) | Precio |
-| stock | INT | Existencias |
+Recibe las peticiones HTTP, valida los datos y devuelve
+las respuestas correspondientes.
 
-Los identificadores se generan automáticamente
-mediante AUTO_INCREMENT.
+### Servicio
 
-MySQL es la fuente principal de datos de la aplicación.
-Los filtros y cálculos se realizan utilizando los
-productos recuperados de la base de datos.
+Contiene la lógica de negocio del inventario:
 
-## Seguridad y gestión de recursos
+- Calcular el valor total.
+- Filtrar productos.
+- Buscar el producto más caro.
+- Gestionar ventas.
+- Reponer existencias.
+- Crear, actualizar y eliminar productos.
 
-- Uso de PreparedStatement para realizar consultas
-  parametrizadas.
-- Gestión de excepciones mediante SQLException.
-- Cierre automático de recursos mediante try-with-resources.
-- Contraseña de MySQL almacenada en una variable
-  de entorno llamada DB_PASSWORD.
-- Exclusión de las credenciales del código fuente.
+### Repositorio
 
-La configuración actual está orientada al desarrollo local.
+Gestiona el acceso a la base de datos mediante Spring Data
+JPA y consultas personalizadas JPQL.
 
-## Organización del código
+### Modelo
 
-El proyecto utiliza nombres de clases, métodos,
-atributos, variables y comentarios en español.
+Representa la entidad Producto y sus atributos.
 
-Se conserva la nomenclatura original de las librerías
-de Java, JDBC y la sintaxis de SQL.
+### DTO
 
-Durante el desarrollo se han realizado distintas
-refactorizaciones para eliminar código duplicado,
-mejorar la organización y separar responsabilidades.
+Define y valida los datos recibidos mediante la API REST.
 
-## Instrucciones de ejecución
+### Flujo de comunicación
+
+```text
+Cliente / Postman
+        ↓
+ControladorProducto
+        ↓
+ServicioInventario
+        ↓
+RepositorioProductoJpa
+        ↓
+Hibernate
+        ↓
+MySQL
+```
+
+## ⚙️ Funcionalidades implementadas
+
+- [x] Consultar todos los productos.
+- [x] Buscar productos mediante su ID.
+- [x] Crear nuevos productos.
+- [x] Actualizar productos existentes.
+- [x] Eliminar productos.
+- [x] Reponer existencias.
+- [x] Vender productos.
+- [x] Comprobar existencias disponibles.
+- [x] Filtrar por categoría y existencias.
+- [x] Calcular el valor total del inventario.
+- [x] Buscar el producto más caro.
+- [x] Validar los datos recibidos.
+- [x] Gestionar errores HTTP básicos.
+- [ ] Crear una interfaz gráfica.
+- [ ] Conectar JavaScript con la API REST.
+- [ ] Incorporar pruebas automatizadas.
+
+## 🌐 API REST
+
+Dirección principal:
+
+http://localhost:8080/api/productos
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | /api/productos | Obtener todos los productos |
+| GET | /api/productos/{id} | Buscar por ID |
+| POST | /api/productos | Crear producto |
+| PUT | /api/productos/{id} | Actualizar producto |
+| DELETE | /api/productos/{id} | Eliminar producto |
+| PATCH | /api/productos/{id}/reponer?cantidad=10 | Reponer existencias |
+| PATCH | /api/productos/{id}/vender?cantidad=5 | Vender productos |
+| GET | /api/productos/filtrar?categoria=Technology&maxExistencias=5 | Filtrar productos |
+| GET | /api/productos/valor-total | Valor total del inventario |
+| GET | /api/productos/mas-caro | Producto más caro |
+
+## 📋 Ejemplo de petición POST
+
+```json
+{
+    "nombre": "Monitor",
+    "categoria": "Technology",
+    "precio": 150.00,
+    "existencias": 10
+}
+```
+
+## 📋 Ejemplo de respuesta JSON
+
+```json
+{
+    "id": 8,
+    "nombre": "Monitor",
+    "categoria": "Technology",
+    "precio": 150.00,
+    "existencias": 10
+}
+```
+
+El identificador se genera automáticamente en MySQL.
+
+## 🚦 Códigos de respuesta HTTP
+
+| Código | Significado |
+|--------|-------------|
+| 200 | Operación correcta |
+| 201 | Producto creado correctamente |
+| 204 | Operación correcta sin contenido |
+| 400 | Datos incorrectos |
+| 404 | Producto no encontrado |
+| 409 | Conflicto por existencias insuficientes |
+
+## 🗄️ Base de datos
+
+Nombre de la base de datos: `stockmanager`
+
+Tabla: `products`
+
+| Columna | Tipo |
+|---------|------|
+| id | INT PRIMARY KEY AUTO_INCREMENT |
+| name | VARCHAR(100) |
+| category | VARCHAR(50) |
+| price | DECIMAL(10,2) |
+| stock | INT |
+
+Se utiliza BigDecimal en Java para representar los precios
+y realizar cálculos monetarios con precisión decimal.
+
+Las operaciones de venta y reposición actualizan directamente
+las existencias en la base de datos.
+
+## 🚀 Instalación y ejecución
 
 ### Requisitos
 
-- JDK de Java.
+- JDK 26.
+- Maven.
 - MySQL Server.
-- MySQL Connector/J.
-- Variable de entorno DB_PASSWORD configurada.
+- Git.
 
-### Configuración inicial
-
-1. Descargar o clonar el repositorio.
-2. Ejecutar sql/schema.sql para crear la base de datos.
-3. Ejecutar sql/data.sql para cargar los datos iniciales.
-4. Descargar MySQL Connector/J.
-5. Crear la carpeta lib si no existe.
-6. Añadir el archivo JAR del conector a la carpeta lib.
-7. Configurar la variable de entorno DB_PASSWORD.
-8. Comprobar que MySQL está funcionando.
-
-Configuración actual de la conexión:
-
-- Servidor: localhost.
-- Puerto: 3306.
-- Base de datos: stockmanager.
-- Usuario: root (desarrollo local).
-
-### Ejecución desde Visual Studio Code
-
-1. Abrir la carpeta StockManager.
-2. Configurar el conector JDBC.
-3. Abrir Main.java.
-4. Ejecutar el método main.
-
-### Ejecución desde la terminal de Windows
+### 1. Clonar el repositorio
 
 ```bash
-javac -encoding UTF-8 -cp "lib/*" -d out src/*.java
-java -cp "out;lib/*" Main
+git clone https://github.com/carcar0380-design/StockManager.git
+cd StockManager
 ```
 
-## Pruebas realizadas
+### 2. Configurar MySQL
 
-- Conexión entre Java y MySQL.
-- Consulta de todos los productos.
-- Búsqueda de productos existentes e inexistentes.
-- Inserción de nuevos productos.
-- Reposición de existencias.
-- Rechazo de reposiciones negativas.
-- Venta de productos.
-- Rechazo de ventas con existencias insuficientes.
-- Rechazo de cantidades negativas.
-- Eliminación de productos existentes.
-- Eliminación de productos inexistentes.
-- Integración del servicio con el repositorio.
-- Cálculo del valor del inventario con datos de MySQL.
+Para una instalación nueva, ejecutar los scripts SQL:
 
-Actualmente las pruebas se realizan manualmente
-desde Java y MySQL Workbench.
+1. sql/schema.sql
+2. sql/data.sql
 
-## Control de versiones
+No volver a ejecutar los datos iniciales si ya existe
+un inventario que se desea conservar.
 
-El proyecto utiliza Git y GitHub para gestionar
-el desarrollo y el historial de modificaciones.
+### 3. Configurar las credenciales
 
-Se trabaja mediante:
+La configuración de MySQL se encuentra en:
 
-- Ramas de desarrollo.
-- Commits descriptivos.
-- Revisión de cambios.
-- Publicación en repositorios remotos.
-- Refactorizaciones progresivas.
+src/main/resources/application.properties
 
-## Estado del desarrollo
+La contraseña se obtiene mediante la variable de entorno
+DB_PASSWORD.
 
-### Sprint 01 - Java y lógica
+En PowerShell:
 
-- [x] Clases y objetos.
-- [x] Encapsulación.
-- [x] Constructores y getters.
-- [x] Listas, bucles y condiciones.
-- [x] Lógica de gestión del inventario.
+```powershell
+$env:DB_PASSWORD = Read-Host "Introduce tu contraseña de MySQL"
+```
 
-### Sprint 02 - Refactorización
+La contraseña no debe guardarse en el repositorio.
 
-- [x] Separación de responsabilidades.
-- [x] Creación de servicios.
-- [x] Reutilización de métodos.
-- [x] Nomenclatura del código en español.
+Si el usuario o puerto de MySQL son diferentes, será
+necesario adaptar application.properties.
 
-### Sprint 03 - Git y GitHub
+### 4. Compilar el proyecto
 
-- [x] Creación del repositorio.
-- [x] Gestión de ramas.
-- [x] Commits y publicación de cambios.
-- [x] Documentación del proyecto.
+```bash
+mvn clean compile
+```
 
-### Sprint 04 - MySQL y JDBC
+### 5. Ejecutar Spring Boot
 
-- [x] Creación de la base de datos.
-- [x] Consultas SQL.
-- [x] Conexión de Java con MySQL.
-- [x] Creación del repositorio de productos.
-- [x] CRUD completo.
-- [x] Validaciones de reposición y venta.
-- [x] Integración del servicio con el repositorio.
-- [x] Eliminación del código antiguo.
-- [x] Pruebas finales de funcionamiento.
-- [ ] Integración de la rama MySQL en main.
+```bash
+mvn spring-boot:run
+```
 
-### Sprint 05 - Spring Boot
+### 6. Acceder a la API
 
-- [ ] Configuración del proyecto con Maven.
-- [ ] Entidades y anotaciones.
-- [ ] Spring Data JPA.
-- [ ] Repositorios y servicios.
-- [ ] Controladores REST.
-- [ ] Creación de endpoints.
-- [ ] GET, POST, PUT y DELETE.
-- [ ] PathVariable, RequestParam y RequestBody.
-- [ ] Pruebas mediante Postman.
+Abrir en el navegador:
 
-### Sprint 06 - HTML y CSS
+http://localhost:8080/api/productos
 
-- [ ] Diseño de la interfaz web.
-- [ ] Listado de productos.
-- [ ] Formularios.
-- [ ] Diseño adaptable a diferentes pantallas.
+También se pueden realizar peticiones mediante Postman.
 
-### Sprint 07 - JavaScript
+## ✅ Pruebas realizadas
 
-- [ ] Consumo de la API REST.
-- [ ] Peticiones HTTP mediante Fetch.
-- [ ] Gestión dinámica de productos.
-- [ ] Integración del frontend con el backend.
+Se han realizado pruebas funcionales manuales mediante
+Postman y el navegador.
 
-## Objetivo final
+- [x] GET: consultar productos.
+- [x] POST: crear productos.
+- [x] PUT: actualizar productos.
+- [x] PATCH: reponer existencias.
+- [x] PATCH: vender productos.
+- [x] DELETE: eliminar productos.
+- [x] Compilación mediante Maven.
+- [x] Funcionamiento tras eliminar el antiguo código JDBC.
+- [ ] Completar las pruebas de validación y errores.
+- [ ] Incorporar pruebas automatizadas.
 
-Desarrollar una aplicación Full Stack funcional
-que permita gestionar un inventario mediante
-una interfaz web conectada a una API REST
-y una base de datos MySQL.
+## 🔄 Evolución del proyecto
 
-## Autor
+Inicialmente, StockManager funcionaba como una aplicación
+de consola desarrollada con Java.
 
-Carlo Rodriguez
+Posteriormente, se incorporó MySQL mediante JDBC para
+almacenar los productos de forma persistente.
 
-Proyecto personal de aprendizaje de desarrollo
-de software Full Stack.
+En el siguiente sprint se realizó una migración a Spring
+Boot, Hibernate y Spring Data JPA, sustituyendo la conexión
+manual y creando una API REST.
 
-Actualmente en desarrollo.
+El código de las etapas anteriores se conserva en el
+historial de Git.
+
+## 📈 Progreso del proyecto
+
+| Sprint | Contenido | Estado |
+|--------|-----------|--------|
+| 01 | Java y programación orientada a objetos | Completado |
+| 02 | Refactorización y separación de responsabilidades | Completado |
+| 03 | Git y GitHub | Completado |
+| 04 | MySQL y JDBC | Completado |
+| 05 | Spring Boot y API REST | Cierre del sprint |
+| 06 | HTML y CSS | Pendiente |
+| 07 | JavaScript y conexión con la API | Pendiente |
+
+## 🌱 Próximas funcionalidades
+
+- Crear la página principal del inventario.
+- Diseñar una tabla de productos.
+- Crear formularios HTML.
+- Incorporar estilos mediante CSS.
+- Mostrar indicadores del inventario.
+- Conectar JavaScript con la API mediante fetch().
+- Crear botones para editar y eliminar productos.
+- Gestionar ventas y reposiciones desde la web.
+- Adaptar la interfaz a diferentes dispositivos.
+
+## 🔒 Seguridad
+
+Actualmente, StockManager es un proyecto educativo
+destinado a su ejecución en un entorno local.
+
+Todavía no dispone de autenticación ni autorización
+de usuarios, por lo que no está preparado para su
+publicación en producción.
+
+## 👨‍💻 Autor
+
+Carlo Rodríguez
+
+Estudiante de Desarrollo Full Stack.
+
+Proyecto personal orientado al aprendizaje de Java,
+Spring Boot, bases de datos y desarrollo web.
+
+GitHub: https://github.com/carcar0380-design
+
+## 📌 Estado actual
+
+Backend funcional con API REST y persistencia en MySQL.
+
+Próxima etapa: desarrollo del frontend mediante
+HTML, CSS y JavaScript.
