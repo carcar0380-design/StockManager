@@ -30,6 +30,11 @@
 
     <!-- Dependencias de nuestro proyecto. -->
 <dependencies>
+<!-- Validación de los datos recibidos por nuestra API. -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-validation</artifactId>
+</dependency>
 
     <!-- Spring Web MVC: creación de nuestra API REST. -->
     <dependency>

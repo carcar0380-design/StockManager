@@ -1,10 +1,53 @@
 package com.stockmanager.repositorio;
 
 import com.stockmanager.modelo.Producto;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
 
-// Repositorio para gestionar los productos mediante JPA.
-public interface RepositorioProductoJpa // interface define un contrato de métodos
-        extends JpaRepository<Producto, Integer> { // extends permite heredar los métodos de otra interfaz y JPA proporciona operaciones de persistencia.
+import java.math.BigDecimal;
 
+public interface RepositorioProductoJpa
+        extends JpaRepository<Producto, Integer> {
+
+    // Reponemos las existencias de un producto.
+    @Transactional
+    @Modifying(clearAutomatically = true)
+    @Query("UPDATE Producto p SET p.existencias = p.existencias + :cantidad WHERE p.id = :id")
+    int reponerExistencias(@Param("id") int id,
+                          @Param("cantidad") int cantidad);
+
+    // Vendemos productos comprobando las existencias disponibles.
+    @Transactional
+    @Modifying(clearAutomatically = true)
+    @Query("UPDATE Producto p SET p.existencias = p.existencias - :cantidad WHERE p.id = :id AND p.existencias >= :cantidad")
+    int vender(@Param("id") int id,
+               @Param("cantidad") int cantidad);
+
+    // Actualizamos los datos de un producto existente.
+    @Transactional
+    @Modifying(clearAutomatically = true)
+    @Query("""
+            UPDATE Producto p
+            SET p.nombre = :nombre,
+                p.categoria = :categoria,
+                p.precio = :precio,
+                p.existencias = :existencias
+            WHERE p.id = :id
+            """)
+    int actualizarProducto(
+            @Param("id") int id,
+            @Param("nombre") String nombre,
+            @Param("categoria") String categoria,
+            @Param("precio") BigDecimal precio,
+            @Param("existencias") int existencias);
+
+    // Eliminamos un producto mediante su ID.
+    @Transactional
+    @Modifying(clearAutomatically = true)
+    @Query("DELETE FROM Producto p WHERE p.id = :id")
+    int eliminarProducto(@Param("id") int id);
 }
