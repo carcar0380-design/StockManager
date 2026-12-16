@@ -1,4 +1,4 @@
-# 📦 StockManager
+# StockManager
 
 Aplicación de gestión de inventario desarrollada en Java,
 Spring Boot y MySQL.
@@ -11,7 +11,7 @@ económico del inventario.
 El proyecto se desarrolla progresivamente mediante sprints
 y tickets, simulando una metodología de trabajo profesional.
 
-## 🎯 Objetivos del proyecto
+## Objetivos del proyecto
 
 - Practicar programación orientada a objetos.
 - Desarrollar lógica de negocio.
@@ -21,7 +21,7 @@ y tickets, simulando una metodología de trabajo profesional.
 - Desarrollar una interfaz web.
 - Conectar el frontend con el backend.
 
-## 🛠️ Tecnologías utilizadas
+## Tecnologías utilizadas
 
 ### Backend
 
@@ -54,7 +54,7 @@ y tickets, simulando una metodología de trabajo profesional.
 - Git
 - GitHub
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 StockManager/
@@ -83,7 +83,7 @@ StockManager/
 └── README.md
 ```
 
-## 🏗️ Arquitectura del proyecto
+## Arquitectura del proyecto
 
 El proyecto utiliza una arquitectura por capas para separar
 las responsabilidades de cada componente.
@@ -119,7 +119,7 @@ Define y valida los datos recibidos mediante la API REST.
 
 ### Flujo de comunicación
 
-```text
+text
 Cliente / Postman
         ↓
 ControladorProducto
@@ -131,9 +131,9 @@ RepositorioProductoJpa
 Hibernate
         ↓
 MySQL
-```
 
-## ⚙️ Funcionalidades implementadas
+
+## Funcionalidades implementadas
 
 - [x] Consultar todos los productos.
 - [x] Buscar productos mediante su ID.
@@ -152,7 +152,7 @@ MySQL
 - [ ] Conectar JavaScript con la API REST.
 - [ ] Incorporar pruebas automatizadas.
 
-## 🌐 API REST
+## API REST
 
 Dirección principal:
 
@@ -171,20 +171,20 @@ http://localhost:8080/api/productos
 | GET | /api/productos/valor-total | Valor total del inventario |
 | GET | /api/productos/mas-caro | Producto más caro |
 
-## 📋 Ejemplo de petición POST
+## Ejemplo de petición POST
 
-```json
+json
 {
     "nombre": "Monitor",
     "categoria": "Technology",
     "precio": 150.00,
     "existencias": 10
 }
-```
 
-## 📋 Ejemplo de respuesta JSON
 
-```json
+## Ejemplo de respuesta JSON
+
+json
 {
     "id": 8,
     "nombre": "Monitor",
@@ -192,11 +192,11 @@ http://localhost:8080/api/productos
     "precio": 150.00,
     "existencias": 10
 }
-```
+
 
 El identificador se genera automáticamente en MySQL.
 
-## 🚦 Códigos de respuesta HTTP
+## Códigos de respuesta HTTP
 
 | Código | Significado |
 |--------|-------------|
@@ -207,7 +207,7 @@ El identificador se genera automáticamente en MySQL.
 | 404 | Producto no encontrado |
 | 409 | Conflicto por existencias insuficientes |
 
-## 🗄️ Base de datos
+## Base de datos
 
 Nombre de la base de datos: `stockmanager`
 
@@ -227,7 +227,7 @@ y realizar cálculos monetarios con precisión decimal.
 Las operaciones de venta y reposición actualizan directamente
 las existencias en la base de datos.
 
-## 🚀 Instalación y ejecución
+## Instalación y ejecución
 
 ### Requisitos
 
@@ -238,10 +238,10 @@ las existencias en la base de datos.
 
 ### 1. Clonar el repositorio
 
-```bash
+bash
 git clone https://github.com/carcar0380-design/StockManager.git
 cd StockManager
-```
+
 
 ### 2. Configurar MySQL
 
@@ -264,9 +264,9 @@ DB_PASSWORD.
 
 En PowerShell:
 
-```powershell
+powershell
 $env:DB_PASSWORD = Read-Host "Introduce tu contraseña de MySQL"
-```
+
 
 La contraseña no debe guardarse en el repositorio.
 
@@ -275,15 +275,14 @@ necesario adaptar application.properties.
 
 ### 4. Compilar el proyecto
 
-```bash
+bash
 mvn clean compile
-```
+
 
 ### 5. Ejecutar Spring Boot
 
-```bash
+bash
 mvn spring-boot:run
-```
 
 ### 6. Acceder a la API
 
@@ -293,7 +292,7 @@ http://localhost:8080/api/productos
 
 También se pueden realizar peticiones mediante Postman.
 
-## ✅ Pruebas realizadas
+## Pruebas realizadas
 
 Se han realizado pruebas funcionales manuales mediante
 Postman y el navegador.
@@ -309,7 +308,7 @@ Postman y el navegador.
 - [ ] Completar las pruebas de validación y errores.
 - [ ] Incorporar pruebas automatizadas.
 
-## 🔄 Evolución del proyecto
+## Evolución del proyecto
 
 Inicialmente, StockManager funcionaba como una aplicación
 de consola desarrollada con Java.
@@ -324,7 +323,7 @@ manual y creando una API REST.
 El código de las etapas anteriores se conserva en el
 historial de Git.
 
-## 📈 Progreso del proyecto
+## Progreso del proyecto
 
 | Sprint | Contenido | Estado |
 |--------|-----------|--------|
@@ -336,7 +335,7 @@ historial de Git.
 | 06 | HTML y CSS | Pendiente |
 | 07 | JavaScript y conexión con la API | Pendiente |
 
-## 🌱 Próximas funcionalidades
+## Próximas funcionalidades
 
 - Crear la página principal del inventario.
 - Diseñar una tabla de productos.
@@ -348,7 +347,7 @@ historial de Git.
 - Gestionar ventas y reposiciones desde la web.
 - Adaptar la interfaz a diferentes dispositivos.
 
-## 🔒 Seguridad
+## Seguridad
 
 Actualmente, StockManager es un proyecto educativo
 destinado a su ejecución en un entorno local.
@@ -357,18 +356,8 @@ Todavía no dispone de autenticación ni autorización
 de usuarios, por lo que no está preparado para su
 publicación en producción.
 
-## 👨‍💻 Autor
 
-Carlo Rodríguez
-
-Estudiante de Desarrollo Full Stack.
-
-Proyecto personal orientado al aprendizaje de Java,
-Spring Boot, bases de datos y desarrollo web.
-
-GitHub: https://github.com/carcar0380-design
-
-## 📌 Estado actual
+## Estado actual
 
 Backend funcional con API REST y persistencia en MySQL.
 
