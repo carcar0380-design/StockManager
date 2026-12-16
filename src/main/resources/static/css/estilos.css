@@ -1,0 +1,95 @@
+/* Estilos generales de la página */
+body {
+    background-color: #f1f5f9; /* Fondo gris claro */
+    font-family: Arial, Helvetica, sans-serif; /* Tipo de letra */
+    margin: 0; /* Elimina el margen exterior */
+}
+
+/* Estilos de la cabecera */
+header {
+    background-color: #17283c; /* Fondo azul oscuro */
+    color: white; /* Texto blanco */
+    padding: 20px; /* Espacio interior */
+}
+
+/* Estilos de los enlaces dentro del menú */
+nav a {
+    color: white; /* Color blanco de los enlaces */
+    text-decoration: none; /* Elimina el subrayado */
+    margin-right: 20px; /* Separación hacia la derecha */
+}
+
+/* Estilos de la tabla */
+table {
+    background-color: white; /* Fondo blanco */
+    width: 100%; /* Ocupa toda la anchura disponible */
+    margin-top: 20px; /* Margen superior */
+    border-collapse: collapse; /* Une los bordes de las celdas */
+}
+
+/* Estilos de los encabezados y celdas de la tabla */
+th, td {
+    padding: 12px; /* Espacio interior de las celdas */
+    text-align: left; /* Alinea el texto a la izquierda */
+    border-bottom: 1px solid #dddddd; /* Borde inferior gris */
+}
+
+
+/* Estilos exclusivos de los encabezados */
+th {
+    background-color: #17283c; /* Fondo azul oscuro */
+    color: white; /* Texto blanco */
+}
+
+.editar {
+    background-color: #2563eb; /* Fondo azul */
+    color: white; /* Texto blanco */
+}
+
+.reponer {
+    background-color: #15803d; /* Fondo verde */
+    color: white; /* Texto blanco */
+}
+
+.vender {
+    background-color: #b45309; /* Fondo (ni idea del color xd) */
+    color: white; /* Texto blanco */
+}
+
+.eliminar {
+    background-color: #dc2626; /* Fondo rojo */
+    color: white; /* Texto blanco */
+}
+
+/* Estilos generales de todos los botones */
+button {
+    border-radius: 5px; /* Esquinas redondeadas */
+    border: none; /* Elimina el borde */
+    padding: 8px 12px; /* Espacio interior */
+    cursor: pointer; /* Muestra una mano al pasar el ratón */
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+
+/* Estilos de los campos del formulario */
+input {
+    padding: 10px;
+    border: 1px solid #cccccc; /* Borde gris */
+    border-radius: 5px;   /* Esquinas redondeadas de 5px */
+}
+
+.botonguardar {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+}
+
+input:focus {
+    border-color: #2563eb; /* Cambiamos el color del borde al seleccionar el campo. */
+}
+
+
