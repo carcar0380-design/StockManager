@@ -67,9 +67,10 @@ async function cargarProductos() {
     botonReponer.type = "button"; // Evitamos que el botón envíe accidentalmente un formulario.
     botonReponer.textContent = "Reponer"; // Establecemos el texto que aparecerá en el botón.
     botonReponer.className = "reponer"; // Asignamos una clase CSS para poder darle estilos.
-    
+
     // Escuchamos el evento de clic sobre el botón.
-    botonReponer.addEventListener("click", async () => { // Utilizamos async porque necesitamos esperar la respuesta del servidor.
+    botonReponer.addEventListener("click", async () => {
+      // Utilizamos async porque necesitamos esperar la respuesta del servidor.
       // Solicitamos al usuario cuántas unidades quiere añadir.
       const unidades = prompt("¿Cuántas unidades quieres reponer?");
 
@@ -124,6 +125,52 @@ async function cargarProductos() {
     botonVender.type = "button";
     botonVender.textContent = "Vender";
     botonVender.className = "vender";
+
+    botonVender.addEventListener("click", async () => {
+      const unidades = prompt("¿Cuántas unidades quieres vender?");
+
+      if (unidades === null) {
+        return;
+      }
+
+      const cantidad = Number(unidades);
+
+      // Validamos que sea un número entero y positivo.
+      if (!Number.isInteger(cantidad) || cantidad <= 0) {
+        alert("La cantidad no es válida");
+        return;
+      }
+
+      // Comprobamos que haya suficientes existencias.
+      if (cantidad > producto.existencias) {
+        alert("No hay suficientes existencias");
+        return;
+      }
+
+      // Creamos el producto actualizado restando las unidades vendidas.
+      const productoActualizado = {
+        nombre: producto.nombre,
+        categoria: producto.categoria,
+        precio: producto.precio,
+        existencias: producto.existencias - cantidad,
+      };
+
+      // Enviamos la petición PUT al backend.
+      const respuesta = await fetch(`/api/productos/${producto.id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(productoActualizado),
+      });
+
+      // Comprobamos el resultado de la operación.
+      if (respuesta.ok) {
+        await cargarProductos();
+      } else {
+        alert("No se pudo vender el producto");
+      }
+    });
 
     // BOTÓN ELIMINAR
     const botonEliminar = document.createElement("button");
