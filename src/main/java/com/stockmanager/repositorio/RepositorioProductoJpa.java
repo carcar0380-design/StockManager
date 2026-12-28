@@ -10,17 +10,18 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 
+// Repositorio para trabajar con los productos de la base de datos.
 public interface RepositorioProductoJpa
         extends JpaRepository<Producto, Integer> {
 
-    // Reponemos las existencias de un producto.
+    // Añadimos unidades al stock de un producto.
     @Transactional
     @Modifying(clearAutomatically = true)
     @Query("UPDATE Producto p SET p.existencias = p.existencias + :cantidad WHERE p.id = :id")
     int reponerExistencias(@Param("id") int id,
                           @Param("cantidad") int cantidad);
 
-    // Vendemos productos comprobando las existencias disponibles.
+    // Descontamos unidades si hay existencias suficientes.
     @Transactional
     @Modifying(clearAutomatically = true)
     @Query("UPDATE Producto p SET p.existencias = p.existencias - :cantidad WHERE p.id = :id AND p.existencias >= :cantidad")

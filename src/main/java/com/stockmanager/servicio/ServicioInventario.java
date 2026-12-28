@@ -6,17 +6,18 @@ import com.stockmanager.repositorio.RepositorioProductoJpa;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.ArrayList;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
+// Indicamos que esta clase contiene la lógica del inventario.
 @Service
 public class ServicioInventario {
 
-    // Declaramos nuestro repositorio.
+    // Declaramos el repositorio para acceder a los productos.
     private final RepositorioProductoJpa repositorioProducto;
 
-    // Inyección de dependencias mediante el constructor.
+    // Inyectamos el repositorio mediante el constructor.
     public ServicioInventario(RepositorioProductoJpa repositorioProducto) {
         this.repositorioProducto = repositorioProducto;
     }
@@ -27,19 +28,19 @@ public class ServicioInventario {
         return repositorioProducto.findAll();
     }
 
-    // Buscamos un producto mediante su ID.
+    // Buscamos un producto por su ID.
     public Producto obtenerProductoPorId(int id) {
 
         return repositorioProducto.findById(id).orElse(null);
     }
 
-    // Guardamos un producto.
+    // Guardamos un nuevo producto.
     public Producto guardarProducto(Producto producto) {
 
         return repositorioProducto.save(producto);
     }
 
-    // Actualizamos un producto existente.
+    // Actualizamos los datos de un producto.
     @Transactional
     public Producto actualizarProducto(int id, Producto producto) {
 
@@ -50,6 +51,7 @@ public class ServicioInventario {
                 producto.getPrecio(),
                 producto.getExistencias());
 
+        // Comprobamos si se ha actualizado algún producto.
         if (filasAfectadas == 0) {
             return null;
         }
@@ -57,9 +59,10 @@ public class ServicioInventario {
         return obtenerProductoPorId(id);
     }
 
-    // Reponemos las existencias de un producto.
+    // Añadimos unidades al stock de un producto.
     public boolean reponerExistencias(int id, int cantidad) {
 
+        // Comprobamos que la cantidad sea válida.
         if (cantidad <= 0) {
             return false;
         }
@@ -70,7 +73,7 @@ public class ServicioInventario {
         return filasAfectadas > 0;
     }
 
-    // Vendemos una cantidad de un producto.
+    // Descontamos unidades del stock al realizar una venta.
     public boolean venderProducto(int id, int cantidad) {
 
         if (cantidad <= 0) {
@@ -83,19 +86,20 @@ public class ServicioInventario {
         return filasAfectadas > 0;
     }
 
-    // Eliminamos un producto.
+    // Eliminamos un producto mediante su ID.
     public boolean eliminarProducto(int id) {
 
         return repositorioProducto.eliminarProducto(id) > 0;
     }
 
-    // Calculamos el valor económico total del inventario.
+    // Calculamos el valor total de los productos del inventario.
     public BigDecimal calcularValorTotalInventario(List<Producto> productos) {
 
         BigDecimal valorTotal = BigDecimal.ZERO;
 
         for (Producto producto : productos) {
 
+            // Multiplicamos el precio por las unidades disponibles.
             BigDecimal valorProducto = producto.getPrecio()
                     .multiply(BigDecimal.valueOf(producto.getExistencias()));
 
@@ -105,7 +109,7 @@ public class ServicioInventario {
         return valorTotal;
     }
 
-    // Filtramos productos por categoría y existencias.
+    // Filtramos productos según su categoría y existencias.
     public List<Producto> filtrarProductos(
             List<Producto> productos, String categoria, int maxExistencias) {
 
@@ -113,6 +117,7 @@ public class ServicioInventario {
 
         for (Producto producto : productos) {
 
+            // Comprobamos si cumple las condiciones del filtro.
             if (producto.getCategoria() != null
                     && producto.getCategoria().equalsIgnoreCase(categoria)
                     && producto.getExistencias() < maxExistencias) {
@@ -124,13 +129,14 @@ public class ServicioInventario {
         return productosFiltrados;
     }
 
-    // Buscamos el producto más caro del inventario.
+    // Buscamos el producto con el precio más alto.
     public Producto buscarProductoMasCaro(List<Producto> productos) {
 
         Producto productoMasCaro = null;
 
         for (Producto producto : productos) {
 
+            // Comparamos los precios para encontrar el más alto.
             if (productoMasCaro == null
                     || producto.getPrecio()
                     .compareTo(productoMasCaro.getPrecio()) > 0) {

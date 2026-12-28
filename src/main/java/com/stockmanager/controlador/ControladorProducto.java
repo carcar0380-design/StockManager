@@ -25,7 +25,7 @@ public class ControladorProducto {
 
     private final ServicioInventario servicioInventario;
 
-    // Inyectamos nuestro servicio.
+    // Inyectamos el servicio para utilizar sus métodos.
     public ControladorProducto(ServicioInventario servicioInventario) {
         this.servicioInventario = servicioInventario;
     }
@@ -37,18 +37,19 @@ public class ControladorProducto {
         return servicioInventario.obtenerProductos();
     }
 
-    // GET: buscar un producto por ID.
+    // GET: buscar un producto por su ID.
     @GetMapping("/{id}")
     public Producto obtenerProductoPorId(@PathVariable("id") int id) {
 
         return buscarProductoExistente(id);
     }
 
-    // POST: crear un nuevo producto.
+    // POST: crear y guardar un producto.
     @PostMapping
     public ResponseEntity<Producto> guardarProducto(
             @Valid @RequestBody DatosProducto datos) {
 
+        // Creamos el producto con los datos recibidos.
         Producto producto = new Producto(
                 0,
                 datos.nombre(),
@@ -56,20 +57,23 @@ public class ControladorProducto {
                 datos.precio(),
                 datos.existencias());
 
+        // Guardamos el producto mediante el servicio.
         Producto productoGuardado =
                 servicioInventario.guardarProducto(producto);
 
+        // Devolvemos el producto creado con su dirección.
         return ResponseEntity
                 .created(URI.create("/api/productos/" + productoGuardado.getId()))
                 .body(productoGuardado);
     }
 
-    // PUT: actualizar un producto existente.
+    // PUT: actualizar los datos de un producto.
     @PutMapping("/{id}")
     public Producto actualizarProducto(
             @PathVariable("id") int id,
             @Valid @RequestBody DatosProducto datos) {
 
+        // Creamos el producto con los nuevos datos.
         Producto producto = new Producto(
                 id,
                 datos.nombre(),
@@ -77,9 +81,11 @@ public class ControladorProducto {
                 datos.precio(),
                 datos.existencias());
 
+        // Enviamos el producto al servicio para actualizarlo.
         Producto productoActualizado =
                 servicioInventario.actualizarProducto(id, producto);
 
+        // Comprobamos si el producto existe.
         if (productoActualizado == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "Producto no encontrado");
@@ -88,17 +94,19 @@ public class ControladorProducto {
         return productoActualizado;
     }
 
-    // PATCH: reponer existencias.
+    // PATCH: añadir unidades al stock de un producto.
     @PatchMapping("/{id}/reponer")
     public ResponseEntity<Void> reponerExistencias(
             @PathVariable("id") int id,
             @RequestParam("cantidad") int cantidad) {
 
+        // Comprobamos que la cantidad sea válida.
         validarCantidad(cantidad);
 
         boolean productoRepuesto =
                 servicioInventario.reponerExistencias(id, cantidad);
 
+        // Comprobamos si se ha podido reponer el producto.
         if (!productoRepuesto) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "Producto no encontrado");
@@ -107,7 +115,7 @@ public class ControladorProducto {
         return ResponseEntity.noContent().build();
     }
 
-    // PATCH: vender productos.
+    // PATCH: descontar unidades del stock al vender.
     @PatchMapping("/{id}/vender")
     public ResponseEntity<Void> venderProducto(
             @PathVariable("id") int id,
@@ -130,7 +138,7 @@ public class ControladorProducto {
         return ResponseEntity.noContent().build();
     }
 
-    // DELETE: eliminar un producto.
+    // DELETE: eliminar un producto por su ID.
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminarProducto(
             @PathVariable("id") int id) {
@@ -138,6 +146,7 @@ public class ControladorProducto {
         boolean productoEliminado =
                 servicioInventario.eliminarProducto(id);
 
+        // Comprobamos si se ha podido eliminar.
         if (!productoEliminado) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "Producto no encontrado");
@@ -146,12 +155,13 @@ public class ControladorProducto {
         return ResponseEntity.noContent().build();
     }
 
-    // GET: filtrar productos.
+    // GET: filtrar productos por categoría y existencias.
     @GetMapping("/filtrar")
     public List<Producto> filtrarProductos(
             @RequestParam("categoria") String categoria,
             @RequestParam("maxExistencias") int maxExistencias) {
 
+        // Evitamos que el límite de existencias sea negativo.
         if (maxExistencias < 0) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST, "Limite de existencias no valido");
@@ -171,13 +181,14 @@ public class ControladorProducto {
         List<Producto> productos =
                 servicioInventario.obtenerProductos();
 
+        // Calculamos el valor de todos los productos.
         BigDecimal valorTotal =
                 servicioInventario.calcularValorTotalInventario(productos);
 
         return Map.of("valorTotal", valorTotal);
     }
 
-    // GET: obtener el producto más caro.
+    // GET: buscar el producto con el precio más alto.
     @GetMapping("/mas-caro")
     public Producto obtenerProductoMasCaro() {
 
@@ -187,6 +198,7 @@ public class ControladorProducto {
         Producto producto =
                 servicioInventario.buscarProductoMasCaro(productos);
 
+        // Comprobamos si hay productos en el inventario.
         if (producto == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "El inventario esta vacio");
@@ -209,7 +221,7 @@ public class ControladorProducto {
         return producto;
     }
 
-    // Método auxiliar para validar las cantidades.
+    // Método auxiliar para comprobar que la cantidad sea válida.
     private void validarCantidad(int cantidad) {
 
         if (cantidad <= 0) {

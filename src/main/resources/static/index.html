@@ -1,14 +1,19 @@
+
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- Configuración básica de la página -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>StockManager</title>
-  
+
+    <!-- Conectamos los estilos CSS -->
     <link rel="stylesheet" href="css/estilos.css">
   </head>
 
   <body>
+    <!-- Cabecera y menú de navegación -->
     <header>
       <h1>StockManager</h1>
 
@@ -20,10 +25,12 @@
     </header>
 
     <main>
+      <!-- Título y descripción principal -->
       <h2>Gestión de inventario</h2>
 
       <p>Bienvenido a nuestro sistema de productos</p>
 
+      <!-- Tabla donde se mostrarán los productos -->
       <table>
         <thead>
           <tr>
@@ -36,10 +43,12 @@
           </tr>
         </thead>
 
+        <!-- JavaScript añadirá aquí las filas de productos -->
         <tbody id="tablaProductos">
         </tbody>
       </table>
 
+      <!-- Formulario para añadir nuevos productos -->
       <h2>Nuevo producto</h2>
 
       <form id="formularioProducto">
@@ -50,17 +59,18 @@
         <input type="text" id="categoria" required />
 
         <label for="precio">Precio:</label>
-        <!-- min="0" sirve para evitar precios negativos-->
-        <!--step="0.01" → Permitir precios con dos decimales, como 19,99 €-->
+        <!-- min evita precios negativos y step permite dos decimales -->
         <input type="number" id="precio" min="0" step="0.01" required />
 
         <label for="existencias">Existencias:</label>
+        <!-- step="1" permite introducir unidades enteras -->
         <input type="number" id="existencias" min="0" step="1" required />
 
         <button type="submit" class="botonguardar">Guardar producto</button>
       </form>
     </main>
 
+    <!-- Conectamos el archivo JavaScript -->
     <script src="js/script.js"></script>
   </body>
 </html>

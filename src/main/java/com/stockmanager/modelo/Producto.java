@@ -8,14 +8,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Column;
 import java.math.BigDecimal;
 
-// Indicamos que Producto es una entidad persistente.
+// Indicamos que Producto es una entidad de la base de datos.
 @Entity
 
 // Relacionamos la clase con la tabla products de MySQL.
 @Table(name = "products")
 public class Producto {
 
-    // Identificador único generado automáticamente.
+    // ID único generado automáticamente.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
@@ -27,7 +27,7 @@ public class Producto {
     @Column(name = "category")
     private String categoria;
 
-    // Precio del producto con precisión decimal.
+    // Guardamos el precio con dos decimales.
     @Column(name = "price", precision = 10, scale = 2)
     private BigDecimal precio;
 
@@ -38,7 +38,7 @@ public class Producto {
     public Producto() {
     }
 
-    // Constructor del producto.
+    // Constructor para crear un producto con sus datos.
     public Producto(int id, String nombre, String categoria,BigDecimal precio, int existencias) {
 
         this.id = id;
@@ -73,23 +73,22 @@ public class Producto {
         return existencias;
     }
 
-    // Mostramos la información del producto.
+    // Mostramos la información del producto por consola.
     public void mostrarInformacion() {
         System.out.println(nombre + " | " + precio + "€ | Existencias: " + existencias);
     }
 
-    // Reponemos las existencias del producto.
+    // Añadimos unidades al stock.
     public void reponerExistencias(int cantidad) {
         existencias += cantidad;
     }
 
-    // Vendemos una determinada cantidad del producto.
+    // Descontamos unidades al realizar una venta.
     public void vender(int cantidad) {
 
-        // Comprobamos que la cantidad sea válida y haya suficientes existencias.
+        // Comprobamos que haya suficientes unidades.
         if (cantidad > 0 && cantidad <= existencias) {
 
-            // Restamos la cantidad vendida.
             existencias -= cantidad;
 
         } else {

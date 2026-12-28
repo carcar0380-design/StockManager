@@ -1,234 +1,273 @@
-// Comprobamos la conexión con JavaScript.
-console.log("StockManager conectado correctamente");
 
-// Localizamos el cuerpo de la tabla mediante su ID.
 const tablaProductos = document.getElementById("tablaProductos");
-
-// Buscamos el formulario y los campos en el HTML.
 const formularioProducto = document.getElementById("formularioProducto");
-const inputNombre = document.getElementById("nombre");
-const inputCategoria = document.getElementById("categoria");
-const inputPrecio = document.getElementById("precio");
-const inputExistencias = document.getElementById("existencias");
 
-// Función para obtener los productos de MySQL.
+// Cargamos los productos desde el backend
 async function cargarProductos() {
-  // Realizamos una petición GET a nuestra API REST.
-  const respuesta = await fetch("/api/productos");
+    try {
+        const respuesta = await fetch("/api/productos");
 
-  // Comprobamos si la petición ha funcionado.
-  if (!respuesta.ok) {
-    console.error("Error al cargar los productos");
-    return;
-  }
+        if (!respuesta.ok) {
+            throw new Error("Error al cargar los productos");
+        }
 
-  // Convertimos el JSON en datos de JavaScript.
-  const productos = await respuesta.json();
+        const productos = await respuesta.json();
 
-  // Limpiamos la tabla para evitar filas duplicadas.
-  tablaProductos.textContent = "";
+        // Limpiamos la tabla antes de mostrar los productos
+        tablaProductos.textContent = "";
 
-  // Recorremos todos los productos.
-  for (const producto of productos) {
-    console.log(producto.nombre);
+        productos.forEach(producto => {
+            const fila = document.createElement("tr");
 
-    // Creamos la fila del producto.
-    const fila = document.createElement("tr");
+            // Añadimos los datos del producto a la fila
+            const datos = [
+                producto.id,
+                producto.nombre,
+                producto.precio + " €",
+                producto.categoria,
+                producto.existencias
+            ];
 
-    // Creamos las celdas.
-    const celdaId = document.createElement("td");
-    celdaId.textContent = producto.id;
+            datos.forEach(dato => {
+                const celda = document.createElement("td");
+                celda.textContent = dato;
+                fila.appendChild(celda);
+            });
 
-    const celdaNombre = document.createElement("td");
-    celdaNombre.textContent = producto.nombre;
+            // Creamos la celda para los botones
+            const celdaAcciones = document.createElement("td");
 
-    const celdaCategoria = document.createElement("td");
-    celdaCategoria.textContent = producto.categoria;
+            // Botón para editar un producto
+            const botonEditar = document.createElement("button");
+            botonEditar.textContent = "Editar";
 
-    const celdaPrecio = document.createElement("td");
-    celdaPrecio.textContent = producto.precio + " €";
+            botonEditar.addEventListener("click", async () => {
+                const nombre = prompt("Nuevo nombre:", producto.nombre);
+                if (nombre === null) return;
 
-    const celdaExistencias = document.createElement("td");
-    celdaExistencias.textContent = producto.existencias;
+                const categoria = prompt("Nueva categoría:", producto.categoria);
+                if (categoria === null) return;
 
-    // Creamos la celda de acciones.
-    const celdaAcciones = document.createElement("td");
+                const precioTexto = prompt("Nuevo precio:", producto.precio);
+                if (precioTexto === null) return;
 
-    // BOTÓN EDITAR
-    const botonEditar = document.createElement("button");
-    botonEditar.type = "button";
-    botonEditar.textContent = "Editar";
-    botonEditar.className = "editar";
+                const existenciasTexto = prompt("Nuevas existencias:", producto.existencias);
+                if (existenciasTexto === null) return;
 
-    // BOTÓN REPONER
+                // Comprobamos que los campos no estén vacíos
+                if (
+                    nombre.trim() === "" ||
+                    categoria.trim() === "" ||
+                    precioTexto.trim() === "" ||
+                    existenciasTexto.trim() === ""
+                ) {
+                    alert("Todos los campos son obligatorios");
+                    return;
+                }
 
-    // Creamos un botón para reponer las existencias del producto.
-    const botonReponer = document.createElement("button");
-    botonReponer.type = "button"; // Evitamos que el botón envíe accidentalmente un formulario.
-    botonReponer.textContent = "Reponer"; // Establecemos el texto que aparecerá en el botón.
-    botonReponer.className = "reponer"; // Asignamos una clase CSS para poder darle estilos.
+                const precio = Number(precioTexto);
+                const existencias = Number(existenciasTexto);
 
-    // Escuchamos el evento de clic sobre el botón.
-    botonReponer.addEventListener("click", async () => {
-      // Utilizamos async porque necesitamos esperar la respuesta del servidor.
-      // Solicitamos al usuario cuántas unidades quiere añadir.
-      const unidades = prompt("¿Cuántas unidades quieres reponer?");
+                if (
+                    !Number.isFinite(precio) ||
+                    precio < 0 ||
+                    !Number.isInteger(existencias) ||
+                    existencias < 0
+                ) {
+                    alert("Introduce un precio y unas existencias válidas");
+                    return;
+                }
 
-      // Comprobamos si el usuario ha cancelado la operación.
-      if (unidades === null) {
-        return; // Detenemos la ejecución.
-      }
+                // Enviamos los datos modificados al backend
+                const productoActualizado = {
+                    nombre: nombre.trim(),
+                    categoria: categoria.trim(),
+                    precio: precio,
+                    existencias: existencias
+                };
 
-      // Convertimos el texto introducido por el usuario en un número.
-      const cantidad = Number(unidades);
+                try {
+                    const respuesta = await fetch(`/api/productos/${producto.id}`, {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(productoActualizado)
+                    });
 
-      // Comprobamos que la cantidad sea un número entero y positivo.
-      if (!Number.isInteger(cantidad) || cantidad <= 0) {
-        alert("Introduce una cantidad válida");
-        return; // Evitamos enviar datos incorrectos al servidor.
-      }
+                    if (!respuesta.ok) {
+                        throw new Error("No se pudo actualizar el producto");
+                    }
 
-      // Creamos un objeto con todos los datos del producto.
-      // Mantenemos sus datos actuales y sumamos las nuevas existencias.
-      const productoActualizado = {
-        nombre: producto.nombre,
-        categoria: producto.categoria,
-        precio: producto.precio,
-        existencias: producto.existencias + cantidad,
-      };
+                    alert("Producto actualizado correctamente");
+                    cargarProductos();
 
-      // Enviamos una petición PUT al backend para actualizar el producto.
-      const respuesta = await fetch(`/api/productos/${producto.id}`, {
-        method: "PUT",
+                } catch (error) {
+                    console.error("Error:", error);
+                    alert("Error al actualizar el producto");
+                }
+            });
 
-        // Indicamos que el contenido que enviamos está en formato JSON.
-        headers: {
-          "Content-Type": "application/json",
-        },
+            // Botón para reponer existencias
+            const botonReponer = document.createElement("button");
+            botonReponer.textContent = "Reponer";
 
-        // Convertimos el objeto JavaScript en texto JSON para enviarlo.
-        body: JSON.stringify(productoActualizado),
-      });
+            botonReponer.addEventListener("click", async () => {
+                const cantidadTexto = prompt("¿Cuántas unidades quieres reponer?");
 
-      // Comprobamos si el servidor ha procesado correctamente la petición.
-      if (respuesta.ok) {
-        // Volvemos a cargar los productos para actualizar la tabla.
-        await cargarProductos();
-      } else {
-        // Informamos al usuario si no se ha podido actualizar el producto.
-        alert("No se pudo reponer el producto");
-      }
-    });
+                if (cantidadTexto === null) return;
 
-    // BOTÓN VENDER
-    const botonVender = document.createElement("button");
-    botonVender.type = "button";
-    botonVender.textContent = "Vender";
-    botonVender.className = "vender";
+                const cantidad = Number(cantidadTexto);
 
-    botonVender.addEventListener("click", async () => {
-      const unidades = prompt("¿Cuántas unidades quieres vender?");
+                if (!Number.isInteger(cantidad) || cantidad <= 0) {
+                    alert("Introduce una cantidad entera mayor que cero");
+                    return;
+                }
 
-      if (unidades === null) {
-        return;
-      }
+                try {
+                    // Enviamos únicamente la cantidad mediante PATCH
+                    const respuesta = await fetch(
+                        `/api/productos/${producto.id}/reponer?cantidad=${cantidad}`,
+                        {
+                            method: "PATCH"
+                        }
+                    );
 
-      const cantidad = Number(unidades);
+                    if (!respuesta.ok) {
+                        throw new Error("No se pudieron reponer las existencias");
+                    }
 
-      // Validamos que sea un número entero y positivo.
-      if (!Number.isInteger(cantidad) || cantidad <= 0) {
-        alert("La cantidad no es válida");
-        return;
-      }
+                    alert("Existencias repuestas correctamente");
+                    cargarProductos();
 
-      // Comprobamos que haya suficientes existencias.
-      if (cantidad > producto.existencias) {
-        alert("No hay suficientes existencias");
-        return;
-      }
+                } catch (error) {
+                    console.error("Error:", error);
+                    alert("Error al reponer las existencias");
+                }
+            });
 
-      // Creamos el producto actualizado restando las unidades vendidas.
-      const productoActualizado = {
-        nombre: producto.nombre,
-        categoria: producto.categoria,
-        precio: producto.precio,
-        existencias: producto.existencias - cantidad,
-      };
+            // Botón para vender existencias
+            const botonVender = document.createElement("button");
+            botonVender.textContent = "Vender";
 
-      // Enviamos la petición PUT al backend.
-      const respuesta = await fetch(`/api/productos/${producto.id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(productoActualizado),
-      });
+            botonVender.addEventListener("click", async () => {
+                const cantidadTexto = prompt("¿Cuántas unidades quieres vender?");
 
-      // Comprobamos el resultado de la operación.
-      if (respuesta.ok) {
-        await cargarProductos();
-      } else {
-        alert("No se pudo vender el producto");
-      }
-    });
+                if (cantidadTexto === null) return;
 
-    // BOTÓN ELIMINAR
-    const botonEliminar = document.createElement("button");
-    botonEliminar.type = "button";
-    botonEliminar.textContent = "Eliminar";
-    botonEliminar.className = "eliminar";
+                const cantidad = Number(cantidadTexto);
 
-    // Añadimos los botones a la celda de acciones.
-    celdaAcciones.appendChild(botonEditar);
-    celdaAcciones.appendChild(botonReponer);
-    celdaAcciones.appendChild(botonVender);
-    celdaAcciones.appendChild(botonEliminar);
+                if (!Number.isInteger(cantidad) || cantidad <= 0) {
+                    alert("Introduce una cantidad entera mayor que cero");
+                    return;
+                }
 
-    // Añadimos todas las celdas a la fila.
-    fila.appendChild(celdaId);
-    fila.appendChild(celdaNombre);
-    fila.appendChild(celdaCategoria);
-    fila.appendChild(celdaPrecio);
-    fila.appendChild(celdaExistencias);
-    fila.appendChild(celdaAcciones);
+                try {
+                    // Enviamos únicamente la cantidad mediante PATCH
+                    const respuesta = await fetch(
+                        `/api/productos/${producto.id}/vender?cantidad=${cantidad}`,
+                        {
+                            method: "PATCH"
+                        }
+                    );
 
-    // Añadimos la fila al cuerpo de la tabla.
-    tablaProductos.appendChild(fila);
-  }
+                    if (respuesta.status === 409) {
+                        alert("No hay suficientes existencias");
+                        return;
+                    }
+
+                    if (!respuesta.ok) {
+                        throw new Error("No se pudo realizar la venta");
+                    }
+
+                    alert("Venta realizada correctamente");
+                    cargarProductos();
+
+                } catch (error) {
+                    console.error("Error:", error);
+                    alert("Error al realizar la venta");
+                }
+            });
+
+            // Botón para eliminar un producto
+            const botonEliminar = document.createElement("button");
+            botonEliminar.textContent = "Eliminar";
+
+            botonEliminar.addEventListener("click", async () => {
+                const confirmar = confirm(
+                    `¿Seguro que quieres eliminar ${producto.nombre}?`
+                );
+
+                if (!confirmar) return;
+
+                try {
+                    const respuesta = await fetch(`/api/productos/${producto.id}`, {
+                        method: "DELETE"
+                    });
+
+                    if (!respuesta.ok) {
+                        throw new Error("No se pudo eliminar el producto");
+                    }
+
+                    alert("Producto eliminado correctamente");
+                    cargarProductos();
+
+                } catch (error) {
+                    console.error("Error:", error);
+                    alert("Error al eliminar el producto");
+                }
+            });
+
+            // Añadimos los botones a la tabla
+            celdaAcciones.appendChild(botonEditar);
+            celdaAcciones.appendChild(botonReponer);
+            celdaAcciones.appendChild(botonVender);
+            celdaAcciones.appendChild(botonEliminar);
+
+            fila.appendChild(celdaAcciones);
+            tablaProductos.appendChild(fila);
+        });
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("No se pudieron cargar los productos");
+    }
 }
 
-// Escuchamos cuándo se envía el formulario.
+// Guardamos un producto nuevo
 formularioProducto.addEventListener("submit", async (evento) => {
-  // Evitamos que la página se recargue.
-  evento.preventDefault();
+    evento.preventDefault();
 
-  // Creamos un objeto con los datos escritos por el usuario.
-  const nuevoProducto = {
-    nombre: inputNombre.value.trim(),
-    categoria: inputCategoria.value.trim(),
-    precio: Number(inputPrecio.value),
-    existencias: Number(inputExistencias.value),
-  };
+    const nuevoProducto = {
+        nombre: document.getElementById("nombre").value.trim(),
+        categoria: document.getElementById("categoria").value.trim(),
+        precio: Number(document.getElementById("precio").value),
+        existencias: Number(document.getElementById("existencias").value)
+    };
 
-  // Enviamos el producto al servidor mediante POST.
-  const respuesta = await fetch("/api/productos", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(nuevoProducto),
-  });
+    try {
+        const respuesta = await fetch("/api/productos", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(nuevoProducto)
+        });
 
-  // Comprobamos si el producto se ha guardado correctamente.
-  if (respuesta.ok) {
-    formularioProducto.reset();
+        if (!respuesta.ok) {
+            throw new Error("No se pudo guardar el producto");
+        }
 
-    // Actualizamos la tabla.
-    await cargarProductos();
-  } else {
-    console.error("No se pudo guardar el producto");
-  }
+        alert("Producto guardado correctamente");
+
+        formularioProducto.reset();
+        cargarProductos();
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Error al guardar el producto");
+    }
 });
 
-// Ejecutamos la función al iniciar la página.
+// Cargamos los productos al iniciar la página
 cargarProductos();
