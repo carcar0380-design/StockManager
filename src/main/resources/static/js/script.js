@@ -40,6 +40,7 @@ async function cargarProductos() {
             // Botón para editar un producto
             const botonEditar = document.createElement("button");
             botonEditar.textContent = "Editar";
+            botonEditar.classList.add("editar");
 
             botonEditar.addEventListener("click", async () => {
                 const nombre = prompt("Nuevo nombre:", producto.nombre);
@@ -111,6 +112,7 @@ async function cargarProductos() {
             // Botón para reponer existencias
             const botonReponer = document.createElement("button");
             botonReponer.textContent = "Reponer";
+            botonReponer.classList.add("reponer");
 
             botonReponer.addEventListener("click", async () => {
                 const cantidadTexto = prompt("¿Cuántas unidades quieres reponer?");
@@ -149,6 +151,7 @@ async function cargarProductos() {
             // Botón para vender existencias
             const botonVender = document.createElement("button");
             botonVender.textContent = "Vender";
+            botonVender.classList.add("vender");
 
             botonVender.addEventListener("click", async () => {
                 const cantidadTexto = prompt("¿Cuántas unidades quieres vender?");
@@ -192,6 +195,7 @@ async function cargarProductos() {
             // Botón para eliminar un producto
             const botonEliminar = document.createElement("button");
             botonEliminar.textContent = "Eliminar";
+            botonEliminar.classList.add("eliminar");
 
             botonEliminar.addEventListener("click", async () => {
                 const confirmar = confirm(
