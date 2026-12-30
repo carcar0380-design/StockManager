@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 
 // Repositorio para trabajar con los productos de la base de datos.
-public interface RepositorioProductoJpa
+public interface RepositorioProducto
         extends JpaRepository<Producto, Integer> {
 
     // Añadimos unidades al stock de un producto.

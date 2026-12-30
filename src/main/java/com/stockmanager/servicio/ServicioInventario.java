@@ -1,7 +1,7 @@
 package com.stockmanager.servicio;
 
 import com.stockmanager.modelo.Producto;
-import com.stockmanager.repositorio.RepositorioProductoJpa;
+import com.stockmanager.repositorio.RepositorioProducto;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,10 +15,10 @@ import java.util.List;
 public class ServicioInventario {
 
     // Declaramos el repositorio para acceder a los productos.
-    private final RepositorioProductoJpa repositorioProducto;
+    private final RepositorioProducto repositorioProducto;
 
     // Inyectamos el repositorio mediante el constructor.
-    public ServicioInventario(RepositorioProductoJpa repositorioProducto) {
+    public ServicioInventario(RepositorioProducto repositorioProducto) {
         this.repositorioProducto = repositorioProducto;
     }
 
